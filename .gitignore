@@ -1,0 +1,15 @@
+dataset/bean_disease_uganda/dataset_dict.json
+dataset/bean_disease_uganda/test/data-00000-of-00001.arrow
+dataset/bean_disease_uganda/test/dataset_info.json
+dataset/bean_disease_uganda/test/state.json
+dataset/bean_disease_uganda/train/cache-0def93c4f062031a.arrow
+dataset/bean_disease_uganda/train/data-00000-of-00001.arrow
+dataset/bean_disease_uganda/train/dataset_info.json
+dataset/bean_disease_uganda/train/state.json
+dataset/bean_disease_uganda/validation/data-00000-of-00001.arrow
+dataset/bean_disease_uganda/validation/dataset_info.json
+dataset/bean_disease_uganda/validation/state.json
+dataset/hf_cache/Project-AgML___bean_disease_uganda/default/0.0.0/4436fd27897cace58ae0889229f7eae664f4487a/bean_disease_uganda-test.arrow
+dataset/hf_cache/Project-AgML___bean_disease_uganda/default/0.0.0/4436fd27897cace58ae0889229f7eae664f4487a/bean_disease_uganda-train.arrow
+dataset/hf_cache/Project-AgML___bean_disease_uganda/default/0.0.0/4436fd27897cace58ae0889229f7eae664f4487a/bean_disease_uganda-validation.arrow
+dataset/hf_cache/Project-AgML___bean_disease_uganda/default/0.0.0/4436fd27897cace58ae0889229f7eae664f4487a/dataset_info.json
