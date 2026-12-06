@@ -1,0 +1,7 @@
+{
+    "fold": 4,
+    "frozen_accuracy": 0.9098712446351931,
+    "frozen_f1_macro": 0.910369184056584,
+    "finetuned_accuracy": 0.9313304721030042,
+    "finetuned_f1_macro": 0.9317427752499894
+}

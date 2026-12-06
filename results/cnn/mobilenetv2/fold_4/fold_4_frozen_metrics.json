@@ -1,0 +1,45 @@
+{
+    "architecture": "MobileNetV2",
+    "training_strategy": "frozen",
+    "fold": 4,
+    "accuracy": 0.9098712446351931,
+    "precision_macro": 0.9120632631807829,
+    "recall_macro": 0.9101454101454101,
+    "f1_macro": 0.910369184056584,
+    "precision_weighted": 0.9117423239443779,
+    "recall_weighted": 0.9098712446351931,
+    "f1_weighted": 0.9100686562763001,
+    "classification_report": {
+        "angular_leaf_spot": {
+            "precision": 0.9041095890410958,
+            "recall": 0.8461538461538461,
+            "f1-score": 0.8741721854304636,
+            "support": 78.0
+        },
+        "bean_rust": {
+            "precision": 0.8452380952380952,
+            "recall": 0.9102564102564102,
+            "f1-score": 0.8765432098765432,
+            "support": 78.0
+        },
+        "healthy": {
+            "precision": 0.9868421052631579,
+            "recall": 0.974025974025974,
+            "f1-score": 0.9803921568627451,
+            "support": 77.0
+        },
+        "accuracy": 0.9098712446351931,
+        "macro avg": {
+            "precision": 0.9120632631807829,
+            "recall": 0.9101454101454101,
+            "f1-score": 0.910369184056584,
+            "support": 233.0
+        },
+        "weighted avg": {
+            "precision": 0.9117423239443779,
+            "recall": 0.9098712446351931,
+            "f1-score": 0.9100686562763001,
+            "support": 233.0
+        }
+    }
+}
