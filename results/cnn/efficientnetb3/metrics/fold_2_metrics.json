@@ -1,0 +1,41 @@
+{
+    "fold": 2,
+    "accuracy": 0.9017094017094017,
+    "macro_precision": 0.906374306444729,
+    "macro_recall": 0.9017564713767245,
+    "macro_f1": 0.9025086527756919,
+    "weighted_f1": 0.9021961872883132,
+    "classification_report": {
+        "angular_leaf_spot": {
+            "precision": 0.9295774647887324,
+            "recall": 0.8461538461538461,
+            "f1-score": 0.8859060402684564,
+            "support": 78.0
+        },
+        "bean_rust": {
+            "precision": 0.8295454545454546,
+            "recall": 0.9240506329113924,
+            "f1-score": 0.874251497005988,
+            "support": 79.0
+        },
+        "healthy": {
+            "precision": 0.96,
+            "recall": 0.935064935064935,
+            "f1-score": 0.9473684210526315,
+            "support": 77.0
+        },
+        "accuracy": 0.9017094017094017,
+        "macro avg": {
+            "precision": 0.906374306444729,
+            "recall": 0.9017564713767245,
+            "f1-score": 0.9025086527756919,
+            "support": 234.0
+        },
+        "weighted avg": {
+            "precision": 0.905816808387231,
+            "recall": 0.9017094017094017,
+            "f1-score": 0.9021961872883132,
+            "support": 234.0
+        }
+    }
+}
