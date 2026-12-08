@@ -1,0 +1,141 @@
+\chapter{Data Augmentation}
+\label{chap:augmentation}
+
+\section{Purpose of Data Augmentation}
+
+Data augmentation is used to increase the visual diversity of the training samples without requiring additional manually collected images. Instead of presenting the model with exactly the same image at every iteration, transformations generate modified versions of existing samples. This encourages the model to learn visual features that remain useful under moderate changes in image orientation, position, scale, and appearance.
+
+This is particularly relevant to leaf-image classification. The appearance of a leaf can vary with its orientation, position within the image, apparent size, and lighting conditions. A model that learns only from the original appearance of each training image may become unnecessarily sensitive to these variations.
+
+In this project, augmentation was applied during training. The validation and official test images were not subjected to the random training augmentation pipeline. Evaluation used deterministic image preparation, with Gaussian blur introduced separately for the robustness experiment described later in this chapter.
+
+Two augmentation pipelines were implemented because the CNN experiments used TensorFlow/Keras, whereas the Transformer and hybrid experiments used PyTorch and Torchvision. Their operations have similar objectives, but their implementations and parameterization are not identical.
+
+\section{Geometric Transformations}
+
+Geometric transformations modify the spatial arrangement of an image. They expose the models to different orientations, positions, and apparent scales of the same visual content.
+
+The following geometric operations were used:
+
+\begin{itemize}
+    \item \textbf{Horizontal and vertical flips:} reflect the image along the horizontal or vertical axis. These transformations expose the model to different leaf orientations.
+    \item \textbf{Rotation:} rotates the image by a randomly selected angle. The TensorFlow pipeline used a rotation factor of \(0.08\), while the PyTorch pipeline used angles within \(\pm 28.8^\circ\).
+    \item \textbf{Translation:} shifts the image horizontally and vertically. This reduces dependence on the precise location of a leaf within the image.
+    \item \textbf{Zoom and scale variation:} changes the apparent size of the image content. TensorFlow used a separate random zoom operation with a height and width factor of \(0.10\). PyTorch implemented scale variation through the scale parameter of \texttt{RandomAffine}, ranging from \(0.90\) to \(1.10\).
+\end{itemize}
+
+Figure~\ref{fig:augmentation-tensorflow} and Figure~\ref{fig:augmentation-pytorch} illustrate the geometric operations used by the two frameworks. Each example is generated independently from the same original training image to make the effect of each operation easier to identify.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{augmentation_modifier_examples_tensorflow.png}
+    \caption{Individual examples of the TensorFlow geometric and photometric augmentation operations used in the CNN experiments.}
+    \label{fig:augmentation-tensorflow}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{augmentation_modifier_examples_pytorch.png}
+    \caption{Individual examples of the PyTorch geometric and photometric augmentation operations used in the Transformer experiments.}
+    \label{fig:augmentation-pytorch}
+\end{figure}
+
+\section{Photometric Transformations}
+
+Photometric transformations modify image appearance without intentionally changing its spatial arrangement. They were used to introduce moderate variation in image brightness and contrast.
+
+\begin{itemize}
+    \item \textbf{Brightness:} adjusts the overall intensity of the image. TensorFlow used a brightness factor of \(0.12\), while the PyTorch pipeline used a brightness jitter factor of \(0.12\).
+    \item \textbf{Contrast:} changes the difference between lighter and darker regions. Both pipelines used a contrast factor of \(0.15\).
+\end{itemize}
+
+These operations encourage the models to rely on disease-related visual patterns rather than depending too strongly on a particular brightness or contrast level.
+
+The examples in Figures~\ref{fig:augmentation-tensorflow} and \ref{fig:augmentation-pytorch} show representative brightness and contrast modifications alongside the geometric transformations.
+
+\section{Framework-Specific Augmentation Pipelines}
+
+Although both pipelines implement similar categories of transformations, their configurations differ.
+
+\subsection{TensorFlow Pipeline for CNN Experiments}
+
+The CNN experiments used a Keras sequential augmentation pipeline operating on images with dimensions \(224 \times 224 \times 3\). It included:
+
+\begin{itemize}
+    \item Random horizontal and vertical flipping.
+    \item Random rotation with factor \(0.08\).
+    \item Random translation with height and width factors of \(0.08\).
+    \item Random zoom with height and width factors of \(0.10\).
+    \item Random contrast with factor \(0.15\).
+    \item Random brightness with factor \(0.12\), using an input value range of \([0,255]\).
+\end{itemize}
+
+The augmentation operations were applied during training. The resulting image values were then passed through the preprocessing expected by the relevant CNN architecture. MobileNetV2 used its application-specific preprocessing function, which maps input values from the \([0,255]\) range to \([-1,1]\). EfficientNetB3 received pixel values in the \([0,255]\) range, as its architecture includes its own rescaling operation.
+
+\subsection{PyTorch Pipeline for Transformer Experiments}
+
+The Transformer experiments used Torchvision transformations. The training pipeline included:
+
+\begin{itemize}
+    \item Random horizontal and vertical flipping, each with probability \(0.5\).
+    \item Random rotation within \(\pm 28.8^\circ\), using bilinear interpolation.
+    \item Random affine transformation with translation up to \(8\%\) of image width and height and a scale range of \(0.90\) to \(1.10\).
+    \item Brightness jitter with factor \(0.12\).
+    \item Contrast jitter with factor \(0.15\).
+\end{itemize}
+
+After these transformations, images were converted to tensors and normalized using the mean and standard deviation associated with the corresponding pretrained model. This model-specific normalization was important because the experiments used pretrained architectures with their own expected input conventions.
+
+The hybrid model also used a PyTorch-based augmentation pipeline. Its two pretrained branches applied their respective normalization internally, allowing each branch to receive inputs in the format expected by its pretrained weights.
+
+\section{Balanced Sampling During Training}
+
+The saved development dataset contains a relatively similar number of examples in each class. However, the training pipelines also used balanced sampling to provide comparable class representation during training.
+
+For the corrected EfficientNetB3 pipeline and the Transformer experiments, each training epoch was constructed using 3,000 sampled examples per class, giving a total of 9,000 image presentations per epoch. Sampling with replacement was used, allowing smaller classes to contribute the same number of presentations as larger classes. Augmentation was applied to the sampled training images, while their original class labels were preserved.
+
+This approach helps prevent the training process from being dominated by small differences in the number of available examples per class. It does not create 9,000 unique images: some source images may be sampled more than once, potentially receiving different random transformations.
+
+The MobileNetV2 experiment also used a balancing pipeline. However, the exact per-class sample counts in that pipeline were not independently revalidated after implementation. Therefore, the precise 3,000-per-class-per-epoch count is reported only for the corrected EfficientNetB3 and Transformer sampling procedures, for which it was explicitly established.
+
+\begin{conceptbox}{Balanced sampling and augmentation}
+    Balanced sampling controls how frequently examples from each class are presented during training. Augmentation changes the appearance of those sampled images. These are complementary operations: sampling addresses class representation, while augmentation increases the variety of visual inputs.
+\end{conceptbox}
+
+\section{Gaussian Blur for Robustness Evaluation}
+
+Gaussian blur was not part of the training augmentation pipelines. Instead, it was introduced during the separate robustness evaluation to investigate how the selected model responded to progressively blurred test images.
+
+Gaussian blur smooths local image variations by replacing pixel values with weighted contributions from their neighbours. Increasing the blur kernel size and standard deviation produces stronger smoothing and removes progressively more fine-grained visual detail.
+
+Four evaluation conditions were considered:
+
+\begin{table}[H]
+    \centering
+    \caption{Gaussian blur configurations used in the robustness evaluation.}
+    \label{tab:gaussian-blur-settings}
+    \begin{tabular}{lcc}
+        \toprule
+        \textbf{Condition} & \textbf{Kernel size} & \textbf{Standard deviation (\(\sigma\))} \\
+        \midrule
+        Clean & None & None \\
+        Mild blur & \(3 \times 3\) & 0.6 \\
+        Moderate blur & \(5 \times 5\) & 1.2 \\
+        Strong blur & \(7 \times 7\) & 2.0 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+The same official test images were evaluated under each condition. This made it possible to compare performance while changing the blur severity, rather than changing the underlying test samples.
+
+Gaussian blur should be distinguished from Gaussian noise. Blur smooths image details, whereas Gaussian noise introduces random intensity variations. No rain or noise augmentation was used in the recorded training pipelines. The robustness experiment specifically evaluated Gaussian blur.
+
+The quantitative results, confusion matrices, and interpretation of the four blur conditions are presented in Chapter~\ref{chap:robustness}.
+
+\section{Summary}
+
+The project used two framework-specific augmentation pipelines to increase training-image diversity. Both included horizontal and vertical flips, rotation, translation or affine transformation, scale variation, brightness, and contrast adjustments. TensorFlow implemented zoom and translation as separate operations, whereas PyTorch incorporated them through affine transformations.
+
+Balanced sampling was used to provide comparable class representation during training. For the corrected EfficientNetB3 and Transformer pipelines, each epoch contained 9,000 sampled image presentations, with 3,000 per class. The MobileNetV2 balancing pipeline is described without asserting an independently verified exact per-class count.
+
+Finally, Gaussian blur was reserved for the robustness evaluation rather than used as a training augmentation. This separation allowed the selected model to be evaluated under controlled levels of image smoothing using the same official test set.

@@ -1,0 +1,14 @@
+{
+    "architecture": "MobileNetV2",
+    "training_strategy": "Fine-tuned backbone",
+    "fold": 1,
+    "accuracy": 0.9316239316239316,
+    "precision_macro": 0.9353720575609632,
+    "recall_macro": 0.9316752164853431,
+    "f1_macro": 0.9316564039788736,
+    "precision_weighted": 0.9349960949834091,
+    "recall_weighted": 0.9316239316239316,
+    "f1_weighted": 0.9314338429323716,
+    "best_val_loss": 0.21095868945121765,
+    "best_val_accuracy": 0.9316239356994629
+}

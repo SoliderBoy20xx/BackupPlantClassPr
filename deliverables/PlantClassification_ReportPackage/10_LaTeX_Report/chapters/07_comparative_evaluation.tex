@@ -1,0 +1,261 @@
+\chapter{Comparative Evaluation of the Models}
+\label{chap:comparison}
+
+\section{Introduction}
+
+The previous chapters presented five architectures evaluated for the bean-leaf classification task: MobileNetV2, EfficientNetB3, ViT-Tiny, Swin-Tiny, and a hybrid MobileNetV2--ViT-Tiny model.
+
+This chapter brings their results together to provide a direct comparison. The analysis considers predictive performance, consistency across validation folds, model complexity, and recorded training time.
+
+The primary comparison is based on the five-fold stratified cross-validation experiments performed on the development dataset. The official test set was kept separate from this process and is evaluated later in Chapter~\ref{chap:robustness}. Consequently, the cross-validation results in this chapter must not be interpreted as official test-set performance.
+
+\section{Comparison Methodology}
+
+All five architectures were evaluated using the same development dataset and five stratified folds. Each fold was used once for validation while the remaining folds were used for training.
+
+The reported values are the arithmetic mean and sample standard deviation across the five fold-level results:
+
+\[
+\bar{x} = \frac{1}{n}\sum_{i=1}^{n}x_i
+\]
+
+\[
+s = \sqrt{\frac{1}{n-1}
+\sum_{i=1}^{n}(x_i-\bar{x})^2}
+\]
+
+where \(n=5\) is the number of folds.
+
+The standard deviation provides an indication of how much the results varied across the different validation partitions. A lower value indicates more consistent fold-level performance in these experiments.
+
+The principal metrics used for comparison are:
+
+\begin{itemize}
+    \item \textbf{Accuracy:} the proportion of correctly classified validation images.
+    \item \textbf{Macro precision:} precision calculated independently for each class and averaged with equal class weight.
+    \item \textbf{Macro recall:} recall calculated independently for each class and averaged with equal class weight.
+    \item \textbf{Macro F1-score:} the average F1-score across the three classes, giving each class equal importance.
+    \item \textbf{Weighted F1-score:} the F1-score averaged according to the number of samples in each class, where available.
+\end{itemize}
+
+Macro-averaged metrics are particularly useful here because they prevent the overall evaluation from being dominated by the class with the largest number of examples.
+
+\subsection{Experimental comparability}
+
+Although all models used the same development dataset and cross-validation partitions, their training configurations were not identical.
+
+The CNN experiments used TensorFlow/Keras, while the Transformer and hybrid experiments used PyTorch and timm. Their augmentation implementations were conceptually similar but not pixel-identical.
+
+An additional sampling limitation applies to MobileNetV2: its original balancing implementation was not subsequently revalidated for exact per-class sampling counts. The corrected procedure, using 3,000 sampled presentations per class per epoch, was used for EfficientNetB3 and the subsequent Transformer and hybrid experiments.
+
+These differences should be considered when interpreting the comparison. The results represent the implemented experimental configurations rather than a perfectly controlled comparison in which every training detail was identical.
+
+\section{Overall Predictive Performance}
+
+Table~\ref{tab:all-model-results} presents the five-fold cross-validation results for all evaluated architectures.
+
+\begin{table}[H]
+    \centering
+    \caption{Five-fold cross-validation comparison of all five architectures. Values are percentages, reported as mean \(\pm\) sample standard deviation.}
+    \label{tab:all-model-results}
+    \small
+    \begin{tabular}{lccccc}
+        \toprule
+        \textbf{Model} &
+        \textbf{Accuracy} &
+        \textbf{Macro P} &
+        \textbf{Macro R} &
+        \textbf{Macro F1} &
+        \textbf{Weighted F1} \\
+        \midrule
+        MobileNetV2 &
+        \(93.15 \pm 1.08\) &
+        \(93.24 \pm 1.07\) &
+        \(93.17 \pm 1.09\) &
+        \(93.15 \pm 1.07\) &
+        \(93.13 \pm 1.07\) \\
+
+        EfficientNetB3 &
+        \(91.43 \pm 1.57\) &
+        \(91.69 \pm 1.57\) &
+        \(91.44 \pm 1.56\) &
+        \(91.46 \pm 1.57\) &
+        \(91.44 \pm 1.57\) \\
+
+        ViT-Tiny &
+        \(89.98 \pm 1.86\) &
+        \(90.26 \pm 1.99\) &
+        \(89.99 \pm 1.85\) &
+        \(89.99 \pm 1.87\) &
+        Not recorded \\
+
+        Swin-Tiny &
+        \(95.80 \pm 0.93\) &
+        \(95.81 \pm 0.93\) &
+        \(95.82 \pm 0.93\) &
+        \(95.80 \pm 0.93\) &
+        Not recorded \\
+
+        Hybrid &
+        \(94.00 \pm 2.34\) &
+        \(94.11 \pm 2.34\) &
+        \(94.01 \pm 2.33\) &
+        \(94.03 \pm 2.32\) &
+        Not recorded \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Swin-Tiny achieved the highest mean accuracy and macro F1-score, reaching \(95.80\%\) for both metrics. The hybrid architecture ranked second in mean accuracy at \(94.00\%\), followed by MobileNetV2 at \(93.15\%\).
+
+EfficientNetB3 achieved a mean accuracy of \(91.43\%\), while ViT-Tiny recorded the lowest mean accuracy among the five evaluated architectures at \(89.98\%\).
+
+The results also show that the ranking is not limited to accuracy alone. Swin-Tiny achieved the highest mean macro precision, macro recall, and macro F1-score. Its performance was therefore strong across the different class-level evaluation metrics.
+
+Weighted F1-score values are shown only for MobileNetV2 and EfficientNetB3 because the corresponding values were not recorded in the saved fold summaries for the other three experiments. These missing values are intentionally not estimated.
+
+\section{Performance Consistency Across Folds}
+
+Mean performance alone does not describe how reliably a model performs across different data partitions. The standard deviation provides an additional perspective.
+
+Table~\ref{tab:accuracy-stability} compares the mean accuracy and its standard deviation for each model.
+
+\begin{table}[H]
+    \centering
+    \caption{Accuracy and fold-to-fold variation across the five validation folds.}
+    \label{tab:accuracy-stability}
+    \begin{tabular}{lcc}
+        \toprule
+        \textbf{Model} & \textbf{Mean accuracy (\%)} & \textbf{Standard deviation} \\
+        \midrule
+        Swin-Tiny & 95.80 & 0.93 \\
+        MobileNetV2 & 93.15 & 1.08 \\
+        EfficientNetB3 & 91.43 & 1.57 \\
+        ViT-Tiny & 89.98 & 1.86 \\
+        Hybrid & 94.00 & 2.34 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Swin-Tiny combined the highest mean accuracy with the lowest standard deviation. This indicates that it not only achieved strong validation performance, but also showed relatively little variation across the five folds.
+
+MobileNetV2 was the second most consistent model according to accuracy standard deviation. Its mean accuracy was lower than Swin-Tiny, but its fold-level results were comparatively stable.
+
+The hybrid model illustrates why mean performance and consistency should be considered together. Although its mean accuracy was higher than MobileNetV2, it had the largest standard deviation among the five models. Its results therefore varied more depending on the validation partition.
+
+These observations concern consistency across the five folds used in this experiment. They do not establish how the models would behave on every possible dataset or external image collection.
+
+\section{Architectural Complexity}
+
+The evaluated architectures differ considerably in their structure and parameter counts. Table~\ref{tab:model-complexity} summarizes the complexity information available from the experiments.
+
+\begin{table}[H]
+    \centering
+    \caption{Architecture complexity and trainable parameter information.}
+    \label{tab:model-complexity}
+    \begin{tabular}{lccc}
+        \toprule
+        \textbf{Model} & \textbf{Architecture} & \textbf{Total parameters} & \textbf{Training strategy} \\
+        \midrule
+        ViT-Tiny & Transformer & 5.52 M & Frozen backbone \\
+        Swin-Tiny & Transformer & 27.52 M & 2,307 trainable \\
+        Hybrid & CNN + Transformer & 8.13 M & 380,803 trainable \\
+        MobileNetV2 & CNN & Not recorded & Partial fine-tuning \\
+        EfficientNetB3 & CNN & Not recorded & Partial fine-tuning \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+The parameter counts describe the complete architectures, not just the weights updated during training. This distinction is important because the Transformer experiments used frozen backbones.
+
+For Swin-Tiny, only 2,307 classifier parameters were trainable, despite the complete model containing approximately 27.52 million parameters. Similarly, the hybrid model contained approximately 8.13 million parameters, of which 380,803 were trainable.
+
+Freezing a backbone reduces the number of parameters that require gradient updates and optimizer state. However, the frozen network must still perform its forward computation to extract features. Therefore, a small trainable parameter count does not necessarily imply low overall computational cost.
+
+The CNN experiments used partial backbone fine-tuning, so their training configuration differs from the frozen-backbone Transformer and hybrid experiments.
+
+\section{Recorded Training Time}
+
+Training time provides another useful perspective when evaluating the practical cost of an architecture.
+
+The available records contain complete five-fold training durations for ViT-Tiny, Swin-Tiny, and the hybrid model. These are summarized in Table~\ref{tab:training-duration}.
+
+\begin{table}[H]
+    \centering
+    \caption{Available total training durations across five folds.}
+    \label{tab:training-duration}
+    \begin{tabular}{lcc}
+        \toprule
+        \textbf{Model} & \textbf{Total time (minutes)} & \textbf{Approximate duration} \\
+        \midrule
+        ViT-Tiny & 68.58 & 1 h 9 min \\
+        Hybrid MobileNetV2--ViT-Tiny & 91.59 & 1 h 32 min \\
+        Swin-Tiny & 458.86 & 7 h 39 min \\
+        \midrule
+        MobileNetV2 & Not recorded & -- \\
+        EfficientNetB3 & Not recorded & -- \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Among the models with available records, Swin-Tiny required substantially more training time than ViT-Tiny and the hybrid model. Its total recorded duration was approximately 7 hours and 39 minutes across the five folds.
+
+The hybrid model required approximately 91.59 minutes, while ViT-Tiny required 68.58 minutes. These results show that the highest-performing architecture was also the most time-consuming among the models for which complete timing records were available.
+
+The CNN training durations were not included in the consolidated metadata. Consequently, a complete five-model runtime ranking cannot be established.
+
+These durations should be interpreted within the hardware and software environment in which the experiments were executed. They are not universal benchmarks of the architectures.
+
+\section{Overall Model Assessment}
+
+The results reveal several distinct strengths among the evaluated architectures.
+
+\subsection{Swin-Tiny: Highest Predictive Performance}
+
+Swin-Tiny was the strongest model according to the five-fold cross-validation metrics. It achieved the highest mean accuracy and macro F1-score while also producing the lowest accuracy standard deviation.
+
+Its main disadvantage was the substantial training duration. This makes it a strong predictive candidate, but also an expensive option in the recorded environment.
+
+\subsection{MobileNetV2: Consistent CNN Performance}
+
+MobileNetV2 achieved a mean accuracy of \(93.15\%\), with a relatively low standard deviation of \(1.08\%\). It provided a strong CNN baseline and performed more consistently across folds than EfficientNetB3, ViT-Tiny, and the hybrid model.
+
+The MobileNetV2 experiment also included a comparison between a frozen backbone and partial fine-tuning. The fine-tuned configuration was retained for the final five-fold results, demonstrating the value of adapting pretrained features to the target classification task.
+
+\subsection{Hybrid: Competitive Feature Fusion}
+
+The hybrid model achieved \(94.00\%\) mean accuracy, outperforming MobileNetV2 by approximately 0.85 percentage points and ViT-Tiny by approximately 4.02 percentage points.
+
+This result supports the potential usefulness of combining convolutional and attention-based representations. However, its higher standard deviation indicates that the improvement was accompanied by less consistent fold-level performance.
+
+\subsection{EfficientNetB3 and ViT-Tiny}
+
+EfficientNetB3 achieved a mean accuracy of \(91.43\%\), while ViT-Tiny achieved \(89.98\%\). Both provided useful architectural comparisons, but neither exceeded the performance of MobileNetV2, the hybrid model, or Swin-Tiny in these experiments.
+
+The ViT-Tiny result is particularly relevant when interpreted alongside Swin-Tiny. Although both are Transformer architectures, their different attention mechanisms and architectural designs produced substantially different results on this dataset.
+
+\section{Model Selection}
+
+Based on the five-fold cross-validation results, Swin-Tiny was selected as the leading candidate for the subsequent official test-set evaluation.
+
+This selection was based on three main observations:
+
+\begin{enumerate}
+    \item It achieved the highest mean accuracy and macro F1-score among the five evaluated architectures.
+    \item It showed the lowest accuracy standard deviation, indicating the most consistent validation performance across the evaluated folds.
+    \item Its performance was strong across macro precision and macro recall, rather than being limited to accuracy alone.
+\end{enumerate}
+
+The computational cost remains an important qualification. Swin-Tiny required approximately 7 hours and 39 minutes across the five folds in the recorded environment. The selection therefore reflects a preference for predictive performance and cross-validation consistency rather than minimum training time.
+
+The five fold-trained Swin-Tiny checkpoints were subsequently used together as an ensemble for the official test-set evaluation. That evaluation is presented separately in Chapter~\ref{chap:robustness}.
+
+\section{Conclusion}
+
+The comparative evaluation identified clear differences between the five architectures.
+
+Swin-Tiny achieved the strongest overall cross-validation performance, with \(95.80 \pm 0.93\%\) accuracy and \(95.80 \pm 0.93\%\) macro F1-score. MobileNetV2 provided a strong and consistent CNN alternative, while the hybrid architecture demonstrated that combining CNN and Transformer features could produce competitive results.
+
+The experiments also highlighted the importance of considering model stability and computational requirements alongside predictive performance. A model with a higher mean score may require substantially more computation, while a model with a slightly lower score may provide a more practical balance depending on the intended application.
+
+Swin-Tiny was therefore selected for the next evaluation stage, in which its ensemble performance was measured on the held-out official test set under different Gaussian blur conditions.

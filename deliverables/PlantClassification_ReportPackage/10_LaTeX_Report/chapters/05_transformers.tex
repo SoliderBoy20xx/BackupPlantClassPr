@@ -1,0 +1,222 @@
+\chapter{Vision Transformer Experiments}
+\label{chap:transformers}
+
+\section{Introduction}
+
+After evaluating two convolutional neural networks, the next stage investigated Vision Transformers (ViTs). Unlike conventional CNNs, which build visual representations through spatial convolutions, Vision Transformers use self-attention mechanisms to model relationships between different parts of an image.
+
+The objective was to investigate whether attention-based architectures could provide competitive performance on the bean-leaf classification task. Two pretrained architectures were evaluated: ViT-Tiny and Swin-Tiny.
+
+Both experiments followed a frozen-backbone transfer-learning strategy. Their pretrained feature extractors remained frozen, while the classification heads were trained for the three target classes. The same development dataset and stratified five-fold cross-validation methodology were retained to support comparison with the CNN experiments.
+
+\begin{conceptbox}{Self-attention in Vision Transformers}
+    Self-attention allows a model to compute relationships between different image representations. Rather than relying only on local convolution operations, the model can use information from other image regions when constructing a representation. In Vision Transformers, the input image is represented as a sequence of patches, which are processed by Transformer layers.
+\end{conceptbox}
+
+\section{Vision Transformer: ViT-Tiny}
+\label{sec:vit-tiny}
+
+\subsection{Architecture}
+
+The first Transformer architecture was \texttt{vit\_tiny\_patch16\_224}, commonly referred to as ViT-Tiny. It was initialized with pretrained ImageNet weights.
+
+The input image is processed at \(224 \times 224\) pixels and divided into non-overlapping patches of \(16 \times 16\) pixels. This produces a sequence of image patches that is processed by the Transformer encoder. The architecture uses self-attention to model relationships between these patch representations.
+
+The pretrained architecture contains approximately 5.52 million parameters. Its original classification output was replaced with a task-specific classifier for the three bean-leaf categories.
+
+\subsection{Training Configuration}
+
+The ViT-Tiny backbone was frozen during training. Only the classification head was optimized, allowing the experiment to evaluate how effectively its pretrained representations transferred to the target dataset without updating the Transformer feature extractor.
+
+The main training configuration was:
+
+\begin{itemize}
+    \item Pretrained architecture: \texttt{vit\_tiny\_patch16\_224}.
+    \item Input resolution: \(224 \times 224\) pixels.
+    \item Backbone: frozen.
+    \item Optimizer: AdamW.
+    \item Learning rate: \(0.001\).
+    \item Weight decay: \(0.01\).
+    \item Maximum training duration: 10 epochs per fold.
+    \item Early stopping patience: 3 epochs.
+    \item Balanced sampling: 9,000 sampled image presentations per epoch, with 3,000 per class.
+\end{itemize}
+
+The training transformations followed the PyTorch augmentation pipeline described in Chapter~\ref{chap:augmentation}. Image normalization was resolved from the pretrained model configuration using the model-specific mean and standard deviation.
+
+\subsection{Five-Fold Cross-Validation Results}
+
+ViT-Tiny was evaluated using the same five stratified folds as the CNN experiments. Its results are summarized in Table~\ref{tab:vit-results}.
+
+\begin{table}[H]
+    \centering
+    \caption{Five-fold cross-validation results for ViT-Tiny. Values are percentages, reported as mean \(\pm\) sample standard deviation.}
+    \label{tab:vit-results}
+    \begin{tabular}{lcc}
+        \toprule
+        \textbf{Metric} & \textbf{Mean} & \textbf{Standard deviation} \\
+        \midrule
+        Accuracy & 89.98 & 1.86 \\
+        Macro precision & 90.26 & 1.99 \\
+        Macro recall & 89.99 & 1.85 \\
+        Macro F1-score & 89.99 & 1.87 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+ViT-Tiny achieved a mean accuracy of \(89.98\%\) and a mean macro F1-score of \(89.99\%\). Its performance was below the two CNN configurations evaluated previously, as well as the Swin-Tiny results presented later in this chapter.
+
+The standard deviations indicate some variation between folds. This is important because a single validation result would not fully describe the model's performance across different partitions of the development data.
+
+Figure~\ref{fig:vit-training} shows the training history for fold 1. It is an example of one fold's training behaviour rather than an average of the five training histories.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\textwidth]{vit_tiny_fold1_training_curves.png}
+    \caption{ViT-Tiny training and validation history for fold 1.}
+    \label{fig:vit-training}
+\end{figure}
+
+The fold 1 confusion matrix is presented in Table~\ref{tab:vit-confusion}. Rows represent actual classes and columns represent predicted classes.
+
+\begin{table}[H]
+    \centering
+    \caption{ViT-Tiny confusion matrix for fold 1.}
+    \label{tab:vit-confusion}
+    \begin{tabular}{lrrr}
+        \toprule
+        \textbf{Actual class} & \textbf{Angular leaf spot} & \textbf{Bean rust} & \textbf{Healthy} \\
+        \midrule
+        Angular leaf spot & 69 & 4 & 5 \\
+        Bean rust & 6 & 69 & 4 \\
+        Healthy & 3 & 5 & 69 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+The confusion matrix shows that the model correctly classified most validation images, but errors occurred across all three categories. In particular, some images from each class were assigned to one of the other two classes. This illustrates the classification difficulty that remains when using a frozen pretrained feature extractor.
+
+\section{Swin Transformer: Swin-Tiny}
+\label{sec:swin-tiny}
+
+\subsection{Architecture}
+
+The second Transformer architecture was \texttt{swin\_tiny\_patch4\_window7\_224}, commonly referred to as Swin-Tiny. It was also initialized using pretrained ImageNet weights.
+
+Swin Transformer uses a hierarchical architecture. Instead of processing all image patches through global self-attention at every layer, it performs attention within local windows. The windows are shifted between successive Transformer blocks, allowing information to be exchanged across neighbouring windows.
+
+The initial image representation is formed using patches of \(4 \times 4\) pixels. The network progressively builds higher-level representations through its hierarchical stages. This design provides a different balance between local and broader spatial information compared with the original Vision Transformer.
+
+The architecture contains approximately 27.52 million parameters. Its pretrained classification head was replaced with a classifier for the three target classes.
+
+\begin{conceptbox}{Shifted-window attention}
+    Swin Transformer divides image representations into local windows and computes attention within each window. In subsequent blocks, the window partition is shifted. This allows information to cross the boundaries of the previous windows while retaining the efficiency of local attention.
+\end{conceptbox}
+
+\subsection{Training Configuration}
+
+As with ViT-Tiny, the Swin-Tiny pretrained backbone remained frozen. Only the task-specific classification head was trainable. The classifier contained 2,307 trainable parameters.
+
+The experiment used the following configuration:
+
+\begin{itemize}
+    \item Pretrained architecture: \texttt{swin\_tiny\_patch4\_window7\_224}.
+    \item Input resolution: \(224 \times 224\) pixels.
+    \item Backbone: frozen.
+    \item Trainable classifier parameters: 2,307.
+    \item Maximum training duration: 10 epochs per fold.
+    \item Early stopping patience: 3 epochs.
+    \item Balanced sampling: 9,000 sampled image presentations per epoch, with 3,000 per class.
+\end{itemize}
+
+The PyTorch augmentation and model-specific normalization procedures were consistent with the Transformer experiment pipeline described in Chapter~\ref{chap:augmentation}.
+
+The five-fold experiment was computationally expensive. Its recorded total training time was approximately 458.86 minutes, or 7 hours and 38 minutes. This is the total recorded training time across the five folds, rather than the duration of a single fold.
+
+\subsection{Five-Fold Cross-Validation Results}
+
+Swin-Tiny achieved the strongest cross-validation performance among the architectures evaluated up to this stage.
+
+\begin{table}[H]
+    \centering
+    \caption{Five-fold cross-validation results for Swin-Tiny. Values are percentages, reported as mean \(\pm\) sample standard deviation.}
+    \label{tab:swin-results}
+    \begin{tabular}{lcc}
+        \toprule
+        \textbf{Metric} & \textbf{Mean} & \textbf{Standard deviation} \\
+        \midrule
+        Accuracy & 95.80 & 0.93 \\
+        Macro precision & 95.81 & 0.93 \\
+        Macro recall & 95.82 & 0.93 \\
+        Macro F1-score & 95.80 & 0.93 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+The mean accuracy was \(95.80\%\), with a macro F1-score of \(95.80\%\). The standard deviations were also relatively small, indicating consistent validation performance across the five folds.
+
+Figure~\ref{fig:swin-training} presents the fold 1 training history. The model reached its best recorded validation performance at epoch 9 in this fold.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\textwidth]{swin_tiny_fold1_training_curves.png}
+    \caption{Swin-Tiny training and validation history for fold 1.}
+    \label{fig:swin-training}
+\end{figure}
+
+The fold 1 confusion matrix is shown in Table~\ref{tab:swin-confusion}.
+
+\begin{table}[H]
+    \centering
+    \caption{Swin-Tiny confusion matrix for fold 1.}
+    \label{tab:swin-confusion}
+    \begin{tabular}{lrrr}
+        \toprule
+        \textbf{Actual class} & \textbf{Angular leaf spot} & \textbf{Bean rust} & \textbf{Healthy} \\
+        \midrule
+        Angular leaf spot & 76 & 2 & 0 \\
+        Bean rust & 4 & 74 & 1 \\
+        Healthy & 1 & 0 & 76 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Most predictions are located on the diagonal, indicating correct classification. The relatively small number of off-diagonal entries shows that Swin-Tiny distinguished the three categories effectively in this fold.
+
+\subsection{Swin-Tiny Findings}
+
+Swin-Tiny achieved the highest mean accuracy and macro F1-score among the five-fold experiments completed at this stage. Its standard deviations were also lower than those observed for ViT-Tiny, indicating more consistent performance across the evaluated folds.
+
+However, this performance came with a substantial computational cost in the recorded environment. The total training time of approximately 7 hours and 38 minutes demonstrates that model accuracy must be considered alongside training cost when selecting an architecture.
+
+\section{Comparison of the Transformer Architectures}
+
+The two Transformer experiments used frozen pretrained backbones and trained task-specific classification heads. This provides a useful comparison of their performance under the selected transfer-learning approach.
+
+\begin{table}[H]
+    \centering
+    \caption{Comparison of ViT-Tiny and Swin-Tiny across five validation folds. Values are percentages, reported as mean \(\pm\) sample standard deviation.}
+    \label{tab:transformer-comparison}
+    \begin{tabular}{lcc}
+        \toprule
+        \textbf{Metric} & \textbf{ViT-Tiny} & \textbf{Swin-Tiny} \\
+        \midrule
+        Accuracy & \(89.98 \pm 1.86\) & \(95.80 \pm 0.93\) \\
+        Macro precision & \(90.26 \pm 1.99\) & \(95.81 \pm 0.93\) \\
+        Macro recall & \(89.99 \pm 1.85\) & \(95.82 \pm 0.93\) \\
+        Macro F1-score & \(89.99 \pm 1.87\) & \(95.80 \pm 0.93\) \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Swin-Tiny exceeded ViT-Tiny by approximately 5.82 percentage points in mean accuracy and 5.81 percentage points in mean macro F1-score. It also showed lower fold-to-fold variation in the reported metrics.
+
+These findings suggest that the hierarchical shifted-window architecture was better suited to this particular classification task under the experimental configurations used. However, the comparison does not isolate architecture alone: the models differ in their parameter counts and internal designs, and the results should be interpreted within the scope of the implemented experiments.
+
+\section{Conclusion}
+
+The Transformer experiments demonstrated a substantial difference between the two evaluated architectures. ViT-Tiny provided a useful baseline for a conventional patch-based Vision Transformer, while Swin-Tiny achieved considerably higher cross-validation performance.
+
+Swin-Tiny obtained a mean accuracy of \(95.80\%\) and a mean macro F1-score of \(95.80\%\), making it the leading model among the experiments completed so far. Its performance and consistency justified selecting it as the main candidate for the subsequent evaluation stages.
+
+The next chapter investigates a hybrid architecture combining MobileNetV2 and ViT-Tiny feature representations. This experiment explores whether combining convolutional and attention-based representations can provide complementary information for the classification task.

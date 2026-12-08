@@ -1,0 +1,118 @@
+\documentclass[12pt,a4paper,oneside]{report}
+
+% ---------------------------------------------------------
+% Page layout and typography
+% ---------------------------------------------------------
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{setspace}
+\onehalfspacing
+
+% ---------------------------------------------------------
+% Mathematics, figures and tables
+% ---------------------------------------------------------
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{float}
+\usepackage{array}
+\usepackage{longtable}
+
+% Figures are stored in the sibling report-figure directory.
+\graphicspath{{../09_Report_Figures/}}
+
+% ---------------------------------------------------------
+% Code and explanatory boxes
+% ---------------------------------------------------------
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage[most]{tcolorbox}
+
+\definecolor{codebackground}{RGB}{247,248,250}
+\definecolor{codeframe}{RGB}{210,215,220}
+
+\lstset{
+    basicstyle=\ttfamily\small,
+    backgroundcolor=\color{codebackground},
+    frame=single,
+    rulecolor=\color{codeframe},
+    breaklines=true,
+    columns=fullflexible,
+    showstringspaces=false,
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    tabsize=4
+}
+
+\newtcolorbox{conceptbox}[1]{
+    title=#1,
+    colback=blue!3,
+    colframe=blue!35!black,
+    fonttitle=\bfseries,
+    breakable,
+    boxrule=0.6pt,
+    arc=2mm
+}
+
+% ---------------------------------------------------------
+% References and hyperlinks
+% ---------------------------------------------------------
+\usepackage[
+    backend=biber,
+    style=ieee,
+    sorting=none
+]{biblatex}
+
+\addbibresource{references.bib}
+
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+
+% ---------------------------------------------------------
+% Document information
+% ---------------------------------------------------------
+\title{
+    \textbf{Comparative Study of Deep Learning Architectures\\
+    for Image Classification}
+    \\
+    \large A Practical Evaluation of CNNs, Vision Transformers,
+    and Hybrid Models
+}
+
+\author{Student Name}
+\date{\today}
+
+% ---------------------------------------------------------
+% Document
+% ---------------------------------------------------------
+\begin{document}
+
+\pagenumbering{roman}
+
+\maketitle
+\tableofcontents
+\listoffigures
+\listoftables
+
+\clearpage
+\pagenumbering{arabic}
+
+\input{chapters/01_introduction}
+\input{chapters/02_dataset}
+\input{chapters/03_augmentation}
+\input{chapters/04_cnn_experiments}
+\input{chapters/05_transformers}
+\input{chapters/06_hybrid_model}
+\input{chapters/07_comparative_evaluation}
+\input{chapters/08_robustness}
+\input{chapters/09_discussion}
+\input{chapters/10_conclusion}
+
+\printbibliography
+
+\end{document}

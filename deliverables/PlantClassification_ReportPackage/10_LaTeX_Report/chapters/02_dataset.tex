@@ -1,0 +1,102 @@
+\chapter{Dataset and Data Preparation}
+\label{chap:dataset}
+
+\section{Dataset Overview}
+
+The experiments use the \texttt{bean\_disease\_uganda} dataset, stored locally in the project and loaded from disk using the Hugging Face Datasets interface. The saved dataset contains images of bean leaves assigned to one of three classification categories: \textit{angular leaf spot}, \textit{bean rust}, and \textit{healthy}.
+
+The task is formulated as a three-class image classification problem. Given an input image of a bean leaf, a model must assign it to one of the three available categories. The dataset is used as a common experimental benchmark for comparing the deep-learning architectures and training approaches presented in this report.
+
+\section{Dataset Structure and Saved Splits}
+
+The dataset was loaded from its existing saved representation. It contains three named partitions: \texttt{train}, \texttt{validation}, and \texttt{test}. Their observed sizes are reported in Table~\ref{tab:dataset-splits}.
+
+\begin{table}[H]
+    \centering
+    \caption{Number of images in the saved dataset partitions.}
+    \label{tab:dataset-splits}
+    \begin{tabular}{lr}
+        \toprule
+        \textbf{Partition} & \textbf{Number of images} \\
+        \midrule
+        Training & 1,034 \\
+        Validation & 133 \\
+        Official test & 128 \\
+        \midrule
+        \textbf{Total} & \textbf{1,295} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+These values describe the dataset as it was loaded from the local saved copy; they are not a newly generated random split. The original partition names and their contents were retained when preparing the experiments.
+
+For the cross-validation experiments, the training and validation partitions were combined to form a development set containing 1,167 images. This development set was used to construct five stratified folds. The official test partition, containing 128 images, was kept separate from this process and was not used to train or select models during cross-validation.
+
+\begin{conceptbox}{Development set and official test set}
+    The development set is the data available for model development and cross-validation. In this project, it consists of the saved training and validation partitions combined. The official test set is kept separate and is used for the final evaluation. Keeping these roles distinct helps prevent test data from influencing model development.
+\end{conceptbox}
+
+\section{Class Distribution}
+
+The dataset contains three classes. Their observed counts in each saved partition are presented in Table~\ref{tab:class-distribution}.
+
+\begin{table}[H]
+    \centering
+    \caption{Class distribution across the saved dataset partitions.}
+    \label{tab:class-distribution}
+    \begin{tabular}{lrrrr}
+        \toprule
+        \textbf{Class} & \textbf{Training} & \textbf{Validation} & \textbf{Test} & \textbf{Total} \\
+        \midrule
+        Angular leaf spot & 345 & 44 & 43 & 432 \\
+        Bean rust & 348 & 45 & 43 & 436 \\
+        Healthy & 341 & 44 & 42 & 427 \\
+        \midrule
+        \textbf{Total} & \textbf{1,034} & \textbf{133} & \textbf{128} & \textbf{1,295} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+The class counts are close to one another in all three partitions. This means that the saved dataset is relatively balanced at the class-count level. Nevertheless, class balance was also considered during model training: the experiment pipelines used balanced sampling strategies, described in Chapter~\ref{chap:augmentation}, to provide comparable class representation during training.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{dataset_class_distribution.png}
+    \caption{Distribution of the three classes across the saved dataset partitions.}
+    \label{fig:dataset-class-distribution}
+\end{figure}
+
+\section{Image Properties and Examples}
+
+The images inspected from the saved dataset are represented as RGB images with dimensions of \(500 \times 500\) pixels. When loaded through the dataset interface, the image entries are decoded as PIL image objects. The dataset exposes two principal columns: \texttt{image} and \texttt{label}.
+
+Figure~\ref{fig:dataset-examples} presents representative examples from the three categories. These examples illustrate the visual input available to the classification models and the differences that the models must learn to distinguish.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{dataset_class_examples.png}
+    \caption{Representative images from the three bean-leaf categories in the dataset.}
+    \label{fig:dataset-examples}
+\end{figure}
+
+The original stored image dimensions are distinct from the input dimensions used by the models. For the experiments, images were prepared at a resolution of \(224 \times 224\) pixels where required by the selected architectures. Resizing and model-specific input transformations are part of the experiment pipelines, rather than changes to the saved source dataset. Their details are presented in Chapter~\ref{chap:augmentation} and in the corresponding model experiment chapters.
+
+\section{Data Preparation and Experimental Separation}
+
+The saved dataset was loaded from the local project copy, and its existing partitions and class labels were used as the starting point for the experiments. The dataset inspection established the image dimensions, RGB representation, available columns, class names, and partition counts reported above.
+
+No additional dataset-cleaning operations are claimed in this report unless they are explicitly documented in the experiment procedures. In particular, the description of the saved dataset should not be interpreted as evidence that duplicate detection, corrupted-image removal, denoising, or manual relabelling was performed.
+
+For cross-validation, stratification was used to preserve approximately the same class proportions across the five folds. Each fold served as the validation fold in turn, while the remaining folds were used for training. This procedure was applied to the 1,167-image development set, not to the official test partition.
+
+\begin{conceptbox}{Stratified five-fold cross-validation}
+    In five-fold cross-validation, the development data are divided into five subsets. Five training runs are performed: in each run, four subsets are used for training and the remaining subset is used for validation. Stratification aims to preserve the class proportions in each subset. This provides multiple validation measurements and makes it possible to report performance as a mean and standard deviation across folds.
+\end{conceptbox}
+
+The official test set was reserved for the final evaluation stage. For the selected Swin-Tiny model, the five cross-validation checkpoints were later combined as an ensemble for the official test and robustness experiments. These results are reported separately in Chapter~\ref{chap:robustness}; they should not be confused with the five-fold cross-validation measurements.
+
+\section{Summary}
+
+The saved dataset contains 1,295 RGB leaf images across three classes. Its existing training, validation, and test partitions contain 1,034, 133, and 128 images, respectively. The first two partitions were combined into a 1,167-image development set for stratified five-fold cross-validation, while the official test set remained held out.
+
+This separation provides a consistent basis for comparing the CNN, Transformer, and hybrid approaches. The next chapter describes the augmentation and input-transformation procedures applied during model training and evaluation.

@@ -1,0 +1,123 @@
+{
+    "model": "Swin-Tiny",
+    "fold": 4,
+    "best_epoch": 8,
+    "best_val_loss": 0.11422491777096695,
+    "accuracy": 0.9699570815450643,
+    "macro_precision": 0.9699189699189699,
+    "macro_recall": 0.9700854700854701,
+    "macro_f1": 0.9699751861042184,
+    "confusion_matrix": [
+        [
+            75,
+            3,
+            0
+        ],
+        [
+            3,
+            74,
+            1
+        ],
+        [
+            0,
+            0,
+            77
+        ]
+    ],
+    "training_time_seconds": 5506.933228731155,
+    "history": [
+        {
+            "epoch": 1,
+            "train_loss": 0.2695547217130661,
+            "train_accuracy": 0.9143333333333333,
+            "val_loss": 0.21206246265270168,
+            "val_accuracy": 0.9141630901287554,
+            "val_macro_f1": 0.9120963586396428,
+            "epoch_time_seconds": 548.0941822528839
+        },
+        {
+            "epoch": 2,
+            "train_loss": 0.14197119899921948,
+            "train_accuracy": 0.9545555555555556,
+            "val_loss": 0.1714691285347734,
+            "val_accuracy": 0.9399141630901288,
+            "val_macro_f1": 0.9398379398379398,
+            "epoch_time_seconds": 547.805426120758
+        },
+        {
+            "epoch": 3,
+            "train_loss": 0.10238414003617234,
+            "train_accuracy": 0.9721111111111111,
+            "val_loss": 0.14212546747001967,
+            "val_accuracy": 0.9570815450643777,
+            "val_macro_f1": 0.956987456987457,
+            "epoch_time_seconds": 549.3167116641998
+        },
+        {
+            "epoch": 4,
+            "train_loss": 0.08916083700209856,
+            "train_accuracy": 0.9715555555555555,
+            "val_loss": 0.14437456852696484,
+            "val_accuracy": 0.9527896995708155,
+            "val_macro_f1": 0.9527157430383237,
+            "epoch_time_seconds": 549.7681257724762
+        },
+        {
+            "epoch": 5,
+            "train_loss": 0.07713422396199571,
+            "train_accuracy": 0.9771111111111112,
+            "val_loss": 0.1327796402735068,
+            "val_accuracy": 0.9570815450643777,
+            "val_macro_f1": 0.956987456987457,
+            "epoch_time_seconds": 549.7428112030029
+        },
+        {
+            "epoch": 6,
+            "train_loss": 0.0777312870696187,
+            "train_accuracy": 0.9763333333333334,
+            "val_loss": 0.13356937340144948,
+            "val_accuracy": 0.9527896995708155,
+            "val_macro_f1": 0.9524844542352566,
+            "epoch_time_seconds": 549.6794128417969
+        },
+        {
+            "epoch": 7,
+            "train_loss": 0.061438040206829705,
+            "train_accuracy": 0.9817777777777777,
+            "val_loss": 0.12885512213338599,
+            "val_accuracy": 0.9570815450643777,
+            "val_macro_f1": 0.9568387529332888,
+            "epoch_time_seconds": 549.6336283683777
+        },
+        {
+            "epoch": 8,
+            "train_loss": 0.05974164239161958,
+            "train_accuracy": 0.9808888888888889,
+            "val_loss": 0.11422491777096695,
+            "val_accuracy": 0.9699570815450643,
+            "val_macro_f1": 0.9699751861042184,
+            "epoch_time_seconds": 549.5102937221527
+        },
+        {
+            "epoch": 9,
+            "train_loss": 0.0553456129891177,
+            "train_accuracy": 0.9833333333333333,
+            "val_loss": 0.11639646341216794,
+            "val_accuracy": 0.9570815450643777,
+            "val_macro_f1": 0.9569190340342906,
+            "epoch_time_seconds": 549.3724820613861
+        },
+        {
+            "epoch": 10,
+            "train_loss": 0.054588310404370226,
+            "train_accuracy": 0.983,
+            "val_loss": 0.11447828259846683,
+            "val_accuracy": 0.9570815450643777,
+            "val_macro_f1": 0.9568376068376069,
+            "epoch_time_seconds": 549.2287907600403
+        }
+    ],
+    "checkpoint": "X:\\WorkspaceVariant\\PlantClassificationLocalBackup\\BackupPlantClassPr\\models\\swin_tiny\\swin_fold_4.pth",
+    "training_strategy": "Frozen backbone, trainable classification head",
+    "epochs_completed": 10
+}

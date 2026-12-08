@@ -1,0 +1,226 @@
+\chapter{Hybrid CNN--Transformer Architecture}
+\label{chap:hybrid}
+
+\section{Motivation}
+
+The previous experiments evaluated convolutional neural networks and Vision Transformers as separate architectural approaches. CNNs build visual representations through convolutional operations, which are particularly effective at extracting local spatial patterns. Vision Transformers use self-attention to model relationships between image patches.
+
+These approaches provide different ways of representing visual information. This motivated a hybrid experiment combining a CNN feature extractor with a Vision Transformer feature extractor.
+
+The objective was to investigate whether combining these representations could provide complementary information and improve classification performance. Rather than replacing one architecture with another, the hybrid model uses both feature extractors and learns how to combine their outputs through a shared classification head.
+
+\begin{conceptbox}{Feature fusion}
+    Feature fusion combines representations produced by different feature extractors. In this experiment, MobileNetV2 and ViT-Tiny independently process the input image. Their output feature vectors are concatenated into a single representation, which is then passed to a trainable classifier.
+\end{conceptbox}
+
+\section{Hybrid Architecture}
+\label{sec:hybrid-architecture}
+
+\subsection{Feature Extractors}
+
+The hybrid model uses two pretrained feature extractors:
+
+\begin{itemize}
+    \item \textbf{MobileNetV2:} a convolutional neural network that extracts spatial and local visual features.
+    \item \textbf{ViT-Tiny:} a Vision Transformer that produces features using patch representations and self-attention.
+\end{itemize}
+
+Both models were initialized with pretrained weights and configured without their original classification heads. Their backbones remained frozen throughout training.
+
+The MobileNetV2 branch produces a feature vector of 1,280 dimensions, while the ViT-Tiny branch produces a feature vector of 192 dimensions.
+
+The two feature vectors are concatenated:
+
+\[
+\mathbf{f}_{\text{combined}}
+=
+[\mathbf{f}_{\text{MobileNetV2}} ;
+ \mathbf{f}_{\text{ViT-Tiny}}]
+\]
+
+The resulting representation has:
+
+\[
+1280 + 192 = 1472
+\]
+
+features.
+
+\subsection{Normalization and Feature Fusion}
+
+Each branch uses its own input normalization configuration. The MobileNetV2 branch applies ImageNet normalization based on the CNN configuration, while the ViT-Tiny branch uses its own pretrained model normalization.
+
+This is important because the two pretrained architectures were designed with different input normalization requirements. Each branch therefore receives the input in the format expected by its corresponding feature extractor.
+
+After feature extraction, the resulting vectors are concatenated and passed to a shared classification head.
+
+\subsection{Classification Head}
+
+The classification head is responsible for learning how to use the combined representation to distinguish the three target classes.
+
+Its structure is:
+
+\begin{enumerate}
+    \item Layer Normalization.
+    \item Linear layer: 1,472 input features to 256 output features.
+    \item GELU activation.
+    \item Dropout with probability \(0.3\).
+    \item Final linear layer: 256 features to 3 output classes.
+\end{enumerate}
+
+The architecture can be summarized as:
+
+\[
+\begin{aligned}
+\mathbf{f}_{\text{CNN}} &\in \mathbb{R}^{1280} \\
+\mathbf{f}_{\text{ViT}} &\in \mathbb{R}^{192} \\
+\mathbf{f}_{\text{combined}} &\in \mathbb{R}^{1472} \\
+\mathbf{h} &= \operatorname{GELU}
+\left(
+\operatorname{Linear}
+\left(
+\operatorname{LayerNorm}
+(\mathbf{f}_{\text{combined}})
+\right)
+\right) \\
+\hat{\mathbf{y}} &=
+\operatorname{Linear}
+(\operatorname{Dropout}(\mathbf{h}))
+\end{aligned}
+\]
+
+The complete hybrid model contains 8,129,091 parameters, of which 380,803 are trainable. The pretrained feature extractors account for the majority of the model parameters, but their weights remain frozen. Training is therefore concentrated in the fusion and classification components.
+
+\section{Training Methodology}
+
+\subsection{Transfer Learning Strategy}
+
+Both feature extractors were frozen during the experiment. This decision kept the pretrained representations fixed and allowed the experiment to focus on learning the feature-fusion classifier.
+
+Fresh pretrained feature extractors were initialized for each cross-validation fold. This ensured that each fold started from the same pretrained initialization rather than carrying learned weights from a previous fold.
+
+The hybrid experiment used the following configuration:
+
+\begin{itemize}
+    \item Feature extractors: MobileNetV2 and ViT-Tiny.
+    \item Pretrained weights: ImageNet.
+    \item Backbone training: frozen.
+    \item Combined feature dimension: 1,472.
+    \item Hidden classifier dimension: 256.
+    \item Dropout probability: \(0.3\).
+    \item Optimizer: AdamW.
+    \item Learning rate: \(0.001\).
+    \item Weight decay: \(0.01\).
+    \item Batch size: 16.
+    \item Maximum training duration: 5 epochs per fold.
+    \item Early stopping patience: 2 epochs.
+    \item Balanced sampling: 9,000 sampled image presentations per epoch, with 3,000 per class.
+\end{itemize}
+
+The model used the PyTorch augmentation pipeline described in Chapter~\ref{chap:augmentation}. The five-fold stratified cross-validation protocol was retained to make its results comparable with the other architectures.
+
+\subsection{Computational Cost}
+
+The hybrid model contains approximately 8.13 million parameters, with 380,803 trainable parameters. Although both feature extractors were frozen, their forward passes were still required to generate representations during training.
+
+Consequently, freezing the backbones reduced the number of parameters requiring gradient updates, but did not eliminate the computational cost of running two feature extractors for each input batch.
+
+The recorded total training time across the five folds was approximately 91.59 minutes.
+
+\section{Five-Fold Cross-Validation Results}
+
+The hybrid architecture achieved the following results across the five stratified validation folds.
+
+\begin{table}[H]
+    \centering
+    \caption{Five-fold cross-validation results for the hybrid MobileNetV2--ViT-Tiny model. Values are percentages, reported as mean \(\pm\) sample standard deviation.}
+    \label{tab:hybrid-results}
+    \begin{tabular}{lcc}
+        \toprule
+        \textbf{Metric} & \textbf{Mean} & \textbf{Standard deviation} \\
+        \midrule
+        Accuracy & 94.00 & 2.34 \\
+        Macro precision & 94.11 & 2.34 \\
+        Macro recall & 94.01 & 2.33 \\
+        Macro F1-score & 94.03 & 2.32 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+The model achieved a mean accuracy of \(94.00\%\) and a mean macro F1-score of \(94.03\%\). These results indicate that the combined representation was effective for the classification task.
+
+However, the standard deviations were higher than those observed for MobileNetV2 and Swin-Tiny. This indicates greater variation in performance between validation folds.
+
+\subsection{Fold-Level Performance}
+
+The individual fold accuracies are presented in Table~\ref{tab:hybrid-folds}.
+
+\begin{table}[H]
+    \centering
+    \caption{Hybrid model accuracy across the five validation folds.}
+    \label{tab:hybrid-folds}
+    \begin{tabular}{cc}
+        \toprule
+        \textbf{Fold} & \textbf{Accuracy (\%)} \\
+        \midrule
+        1 & 94.87 \\
+        2 & 90.17 \\
+        3 & 96.14 \\
+        4 & 95.28 \\
+        5 & 93.56 \\
+        \midrule
+        \textbf{Mean} & \textbf{94.00} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+The results show that performance varied across folds. Fold 3 achieved the highest accuracy at \(96.14\%\), while fold 2 achieved the lowest at \(90.17\%\).
+
+This variation is reflected in the standard deviation of the cross-validation results. It suggests that, although the hybrid model performed well on average, its performance was more sensitive to the particular validation partition than that of some other evaluated architectures.
+
+\subsection{Training Duration}
+
+The total recorded training time was approximately 91.59 minutes across all five folds.
+
+The individual fold results are summarized below:
+
+\begin{table}[H]
+    \centering
+    \caption{Hybrid model fold-level results and training duration.}
+    \label{tab:hybrid-fold-times}
+    \begin{tabular}{cccc}
+        \toprule
+        \textbf{Fold} & \textbf{Best epoch} & \textbf{Accuracy (\%)} & \textbf{Time (min)} \\
+        \midrule
+        1 & 3 & 94.87 & 19.87 \\
+        2 & 2 & 90.17 & 15.76 \\
+        3 & 4 & 96.14 & 19.85 \\
+        4 & 3 & 95.28 & 20.10 \\
+        5 & 2 & 93.56 & 16.00 \\
+        \midrule
+        \textbf{Total} & -- & -- & \textbf{91.59} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Unlike the earlier CNN and Transformer experiments, the hybrid experiment did not retain an epoch-by-epoch training history suitable for producing training curves. Its evaluation is therefore based on the saved fold-level metrics and training durations rather than a reconstructed training plot.
+
+\section{Interpretation and Comparison}
+
+The hybrid experiment provides evidence that combining convolutional and attention-based representations can produce a competitive classifier. Its mean accuracy of \(94.00\%\) exceeded the results obtained by ViT-Tiny and EfficientNetB3.
+
+However, feature fusion did not produce the highest overall performance. Swin-Tiny achieved \(95.80\%\) mean accuracy, while MobileNetV2 achieved \(93.15\%\). The hybrid model therefore improved on MobileNetV2 by approximately 0.85 percentage points in mean accuracy, but remained approximately 1.80 percentage points below Swin-Tiny.
+
+The hybrid model also showed greater fold-to-fold variation than MobileNetV2 and Swin-Tiny. This means that its higher average performance compared with MobileNetV2 should be considered alongside its lower consistency across the validation partitions.
+
+It is important not to interpret these results as proof that feature fusion is inherently better or worse than using a single architecture. The experiment evaluated one particular combination of pretrained backbones, one fusion strategy, and one frozen-backbone training configuration. Other fusion methods, fine-tuning strategies, or backbone combinations could produce different outcomes.
+
+\section{Conclusion}
+
+The hybrid MobileNetV2--ViT-Tiny model explored the combination of convolutional and attention-based feature representations. Its architecture concatenated a 1,280-dimensional CNN representation and a 192-dimensional Transformer representation, producing a 1,472-dimensional feature vector for a shared classification head.
+
+Across five stratified validation folds, the model achieved \(94.00 \pm 2.34\%\) accuracy and \(94.03 \pm 2.32\%\) macro F1-score.
+
+The results demonstrate that feature fusion can provide a competitive alternative to individual architectures. Nevertheless, the hybrid model did not surpass Swin-Tiny, which remained the strongest and more consistent model in the cross-validation experiments.
+
+This concludes the individual architecture experiments. The next chapter consolidates the results of all five models, comparing their predictive performance, stability, model complexity, and computational requirements.

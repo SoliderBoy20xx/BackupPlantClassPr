@@ -1,0 +1,244 @@
+\chapter{Convolutional Neural Network Experiments}
+\label{chap:cnn}
+
+\section{Introduction}
+
+The first stage of the model comparison focused on convolutional neural networks (CNNs). These architectures are widely used for image classification because their convolutional layers learn spatial features from images, progressively combining local patterns into more abstract representations.
+
+Two pretrained CNN architectures were evaluated: MobileNetV2 and EfficientNetB3. Both experiments used ImageNet-pretrained weights and transfer learning, but they served different purposes in the experimental progression.
+
+MobileNetV2 was used to investigate two transfer-learning strategies: keeping the pretrained feature extractor frozen and fine-tuning part of it. This comparison provided practical evidence about whether adapting pretrained visual features to the bean-leaf dataset was beneficial. The outcome then informed the training strategy selected for EfficientNetB3.
+
+\begin{conceptbox}{Transfer learning in CNNs}
+    Transfer learning reuses a model that has already learned visual features from a large dataset. Instead of training an entire network from random initialization, the pretrained feature extractor is reused and a new classification head is trained for the target task. The feature extractor can either remain frozen or have some of its layers fine-tuned using the new dataset.
+\end{conceptbox}
+
+\section{MobileNetV2: Frozen Backbone and Fine-Tuning}
+\label{sec:mobilenet}
+
+\subsection{Architecture and Classification Head}
+
+MobileNetV2 is a lightweight CNN architecture designed to reduce computational cost while maintaining useful image representations. It relies on depthwise separable convolutions and inverted residual blocks to reduce the number of operations required by conventional convolutional layers.
+
+The experiment used the ImageNet-pretrained MobileNetV2 backbone without its original classification head (\texttt{include\_top=False}). The extracted feature maps were passed through the following classification head:
+
+\begin{itemize}
+    \item Global Average Pooling to convert the spatial feature maps into a feature vector.
+    \item Dropout with a rate of \(0.3\) to reduce overfitting.
+    \item A dense output layer with three units and softmax activation, corresponding to the three target classes.
+\end{itemize}
+
+The input images were prepared at \(224 \times 224\) pixels. MobileNetV2's application-specific preprocessing function was used to map pixel values from the \([0,255]\) range to \([-1,1]\), as expected by the pretrained architecture.
+
+\subsection{Experimental Strategy}
+
+The main objective of the MobileNetV2 experiment was to compare two approaches to transfer learning while keeping the architecture and classification task unchanged.
+
+\paragraph{Strategy A: Frozen backbone}
+
+In the first strategy, the pretrained MobileNetV2 feature extractor was frozen. Its weights were not updated during training. Only the newly added classification head was trained.
+
+This approach preserves the visual representations learned from ImageNet and requires fewer trainable parameters. It is computationally simpler and provides a useful baseline for evaluating how well the pretrained features transfer directly to the target dataset.
+
+\paragraph{Strategy B: Fine-tuned backbone}
+
+In the second strategy, the pretrained backbone was partially unfrozen. The last 30 backbone layers were made trainable, while the earlier layers remained frozen. Batch Normalization layers were kept frozen.
+
+The classification head and the selected backbone layers could therefore adapt to the bean-leaf images. This strategy retains much of the pretrained representation while allowing higher-level visual features to become more specific to the target classification task.
+
+\begin{conceptbox}{Frozen backbone versus fine-tuning}
+    With a frozen backbone, pretrained feature-extraction weights remain unchanged and only the new classification head learns. Fine-tuning allows selected pretrained layers to update as well. The latter can improve adaptation to a new image domain, but it also introduces additional trainable parameters and a greater risk of overfitting if not controlled.
+\end{conceptbox}
+
+\subsection{Comparison of the Two Strategies}
+
+The comparison showed that fine-tuning was the more effective strategy for this task. It improved the model's ability to adapt its pretrained representations to the visual characteristics of the bean-leaf dataset.
+
+The fold-level results provide a concrete example. In the first fold, the frozen-backbone evaluation achieved \(91.88\%\) accuracy and \(91.89\%\) macro F1. The fine-tuned model achieved \(93.16\%\) accuracy and \(93.19\%\) macro F1 on the same fold.
+
+\begin{table}[H]
+    \centering
+    \caption{Recorded MobileNetV2 frozen and fine-tuned comparison on fold 1.}
+    \label{tab:mobilenet-strategy-comparison}
+    \begin{tabular}{lcc}
+        \toprule
+        \textbf{Strategy} & \textbf{Accuracy} & \textbf{Macro F1} \\
+        \midrule
+        Frozen backbone & 91.88\% & 91.89\% \\
+        Fine-tuned backbone & 93.16\% & 93.19\% \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+These values are a fold-level comparison, not five-fold aggregate results. The broader experiment also favored fine-tuning, which was consequently selected as the preferred transfer-learning strategy for the subsequent CNN experiment.
+
+\subsection{Five-Fold Cross-Validation Results}
+
+After selecting fine-tuning, MobileNetV2 was evaluated using stratified five-fold cross-validation on the development dataset. Each fold produced an independent validation result. The reported values below are the mean and sample standard deviation across the five folds.
+
+\begin{table}[H]
+    \centering
+    \caption{Five-fold cross-validation results for fine-tuned MobileNetV2. Values are percentages, reported as mean \(\pm\) sample standard deviation.}
+    \label{tab:mobilenet-cv-results}
+    \begin{tabular}{lcc}
+        \toprule
+        \textbf{Metric} & \textbf{Mean} & \textbf{Standard deviation} \\
+        \midrule
+        Accuracy & 93.15 & 1.08 \\
+        Macro precision & 93.24 & 1.07 \\
+        Macro recall & 93.17 & 1.09 \\
+        Macro F1-score & 93.15 & 1.07 \\
+        Weighted F1-score & 93.13 & 1.07 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+The model achieved a mean accuracy of \(93.15\%\) and a mean macro F1-score of \(93.15\%\). The relatively small standard deviations indicate that its performance was reasonably consistent across the five validation folds.
+
+Macro-averaged precision, recall, and F1-score give equal importance to each class, rather than allowing the most represented class to dominate the evaluation. Their similarity to the accuracy and weighted F1 results suggests that the model performed consistently across the three categories.
+
+Figure~\ref{fig:mobilenet-training} shows the training history from fold 2 of the fine-tuning experiment. It is a representative fold history, not an average curve across all five folds.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\textwidth]{mobilenetv2_fold2_finetuning_curves.png}
+    \caption{Training and validation history for fine-tuned MobileNetV2, fold 2.}
+    \label{fig:mobilenet-training}
+\end{figure}
+
+The fold-level confusion matrix for the fine-tuned model in fold 1 is shown below. The class order is angular leaf spot, bean rust, and healthy.
+
+\begin{table}[H]
+    \centering
+    \caption{MobileNetV2 fine-tuned confusion matrix for fold 1. Rows represent actual classes and columns represent predicted classes.}
+    \label{tab:mobilenet-confusion}
+    \begin{tabular}{lrrr}
+        \toprule
+        \textbf{Actual class} & \textbf{Angular leaf spot} & \textbf{Bean rust} & \textbf{Healthy} \\
+        \midrule
+        Angular leaf spot & 70 & 6 & 2 \\
+        Bean rust & 4 & 74 & 1 \\
+        Healthy & 0 & 3 & 74 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Most predictions lie on the diagonal, indicating correct classification. The off-diagonal entries show that some images from different disease categories were confused, although the number of errors was limited in this fold.
+
+\subsection{MobileNetV2 Findings and Decision}
+
+The MobileNetV2 experiment established two important findings. First, adapting part of the pretrained backbone was more effective than training only the classification head. Second, fine-tuned MobileNetV2 achieved a mean cross-validation accuracy of \(93.15\%\), providing a strong CNN baseline for comparison with the remaining architectures.
+
+The fine-tuning result influenced the next experiment. Rather than repeating the same frozen-versus-fine-tuned comparison with every CNN, the project adopted a more focused strategy for EfficientNetB3. This avoided spending additional training time on a comparison for which the first CNN experiment had already provided useful evidence.
+
+\section{EfficientNetB3}
+\label{sec:efficientnet}
+
+\subsection{Architecture and Classification Head}
+
+EfficientNetB3 is part of the EfficientNet family, which uses compound scaling to balance network depth, width, and input resolution. Compared with simpler CNN architectures, it provides a different balance between feature-extraction capacity and computational requirements.
+
+The experiment used ImageNet-pretrained EfficientNetB3 without its original classification head. The classification head followed the same general structure as the MobileNetV2 experiment:
+
+\begin{itemize}
+    \item Global Average Pooling.
+    \item Dropout with a rate of \(0.3\).
+    \item A dense output layer with three units and softmax activation.
+\end{itemize}
+
+The images were prepared at \(224 \times 224\) pixels. EfficientNetB3's implementation includes an internal rescaling operation, so the experiment passed pixel values in the \([0,255]\) range rather than applying MobileNetV2's \([-1,1]\) preprocessing.
+
+\subsection{Training Strategy}
+
+Based on the MobileNetV2 comparison, EfficientNetB3 was trained using a two-stage transfer-learning procedure rather than a separate experiment comparing two complete strategies.
+
+\begin{enumerate}
+    \item \textbf{Classifier training:} the pretrained backbone was frozen while the new classification head was trained.
+    \item \textbf{Partial fine-tuning:} the last 30 top-level backbone layers were unfrozen and fine-tuned, while Batch Normalization layers remained frozen.
+\end{enumerate}
+
+This procedure allowed the classifier to learn an initial mapping from pretrained features to the three target classes before adapting part of the backbone to the dataset.
+
+The corrected balanced sampling pipeline provided 9,000 sampled image presentations per epoch, with 3,000 samples per class. The same five stratified folds used in the other model experiments were retained.
+
+\subsection{Five-Fold Cross-Validation Results}
+
+EfficientNetB3 achieved the following mean performance across the five validation folds:
+
+\begin{table}[H]
+    \centering
+    \caption{Five-fold cross-validation results for EfficientNetB3. Values are percentages, reported as mean \(\pm\) sample standard deviation.}
+    \label{tab:efficientnet-cv-results}
+    \begin{tabular}{lcc}
+        \toprule
+        \textbf{Metric} & \textbf{Mean} & \textbf{Standard deviation} \\
+        \midrule
+        Accuracy & 91.43 & 1.57 \\
+        Macro precision & 91.69 & 1.57 \\
+        Macro recall & 91.44 & 1.56 \\
+        Macro F1-score & 91.46 & 1.57 \\
+        Weighted F1-score & 91.44 & 1.57 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+The mean accuracy was \(91.43\%\), with a macro F1-score of \(91.46\%\). These results show that EfficientNetB3 learned useful representations for the task, although its mean cross-validation performance was below that of fine-tuned MobileNetV2 in these experiments.
+
+The standard deviations were higher than those observed for fine-tuned MobileNetV2, indicating greater variation in performance across the five folds. This does not establish that EfficientNetB3 is inherently less stable in all settings, but it describes the variation observed under the experimental configuration used here.
+
+Figure~\ref{fig:efficientnet-training} presents the training history for fold 1. It includes the initial frozen-backbone stage followed by the fine-tuning stage. The transition between these stages is indicated in the plot.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\textwidth]{efficientnetb3_fold1_training_curves.png}
+    \caption{EfficientNetB3 training and validation history for fold 1, showing the frozen-backbone and fine-tuning stages.}
+    \label{fig:efficientnet-training}
+\end{figure}
+
+The fold 1 confusion matrix is presented in Table~\ref{tab:efficientnet-confusion}. The class order is angular leaf spot, bean rust, and healthy.
+
+\begin{table}[H]
+    \centering
+    \caption{EfficientNetB3 confusion matrix for fold 1. Rows represent actual classes and columns represent predicted classes.}
+    \label{tab:efficientnet-confusion}
+    \begin{tabular}{lrrr}
+        \toprule
+        \textbf{Actual class} & \textbf{Angular leaf spot} & \textbf{Bean rust} & \textbf{Healthy} \\
+        \midrule
+        Angular leaf spot & 68 & 9 & 1 \\
+        Bean rust & 4 & 74 & 1 \\
+        Healthy & 0 & 3 & 74 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{EfficientNetB3 Findings}
+
+EfficientNetB3 provided a second pretrained CNN baseline and demonstrated that the selected two-stage training procedure could be applied to a different architecture. Its mean cross-validation accuracy was \(91.43\%\), compared with \(93.15\%\) for fine-tuned MobileNetV2.
+
+The result is specific to the architectures, input configuration, training procedures, and dataset used in this study. It should not be interpreted as a universal ranking of the two architectures.
+
+\section{CNN Experiment Comparison}
+
+The two CNN experiments provide an initial comparison of architecture and transfer-learning strategy. Fine-tuned MobileNetV2 achieved the higher mean accuracy and macro F1-score, and its cross-validation standard deviations were lower than those of EfficientNetB3.
+
+\begin{table}[H]
+    \centering
+    \caption{Summary of the two CNN experiments using five-fold cross-validation.}
+    \label{tab:cnn-comparison}
+    \begin{tabular}{lcc}
+        \toprule
+        \textbf{Metric} & \textbf{MobileNetV2 (fine-tuned)} & \textbf{EfficientNetB3} \\
+        \midrule
+        Accuracy & \(93.15 \pm 1.08\) & \(91.43 \pm 1.57\) \\
+        Macro precision & \(93.24 \pm 1.07\) & \(91.69 \pm 1.57\) \\
+        Macro recall & \(93.17 \pm 1.09\) & \(91.44 \pm 1.56\) \\
+        Macro F1-score & \(93.15 \pm 1.07\) & \(91.46 \pm 1.57\) \\
+        Weighted F1-score & \(93.13 \pm 1.07\) & \(91.44 \pm 1.57\) \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+MobileNetV2 therefore provided the stronger result among the two CNN configurations evaluated. More importantly, the frozen-versus-fine-tuned experiment established a practical methodological decision: partial fine-tuning was retained as the preferred strategy when adapting pretrained CNN features to this dataset.
+
+The next stage extends the comparison beyond convolutional architectures by investigating Vision Transformers, which use attention-based mechanisms to model relationships between image patches.

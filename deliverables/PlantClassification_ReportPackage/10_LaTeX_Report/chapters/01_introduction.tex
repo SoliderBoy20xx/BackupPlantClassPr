@@ -1,0 +1,240 @@
+\chapter{Introduction}
+\label{chap:introduction}
+
+\section{Context and Motivation}
+
+Image classification is a central task in computer vision. A classification
+model receives an image as input and assigns it to one of a predefined set
+of categories. Deep learning has substantially expanded the range of
+classification problems that can be addressed by learning visual
+representations directly from image data.
+
+Convolutional Neural Networks (CNNs) have been widely used for image
+classification because their convolutional layers learn spatial patterns
+such as edges, textures, and increasingly complex visual structures.
+More recently, Transformer-based architectures have introduced alternative
+ways of representing images, using attention mechanisms to model
+relationships between image regions.
+
+These developments raise practical questions when selecting a model for
+a classification task. Different architectures may offer different
+levels of predictive performance, stability, computational cost, and
+sensitivity to changes in image quality. Their results also depend on
+how they are initialized, trained, fine-tuned, and evaluated.
+
+This project investigates these methodological questions through a
+comparative image-classification study. A three-class bean disease
+dataset is used as a practical experimental task. The purpose is not to
+study agricultural productivity or measure the real-world impact of
+plant diseases. Instead, the dataset provides a common setting in which
+different deep-learning approaches can be implemented, evaluated, and
+compared.
+
+\section{Objectives}
+
+The main objective is to study and compare several deep-learning
+methodologies for image classification, with particular attention to
+transfer learning and the differences between CNN-based,
+Transformer-based, and hybrid architectures.
+
+The specific objectives are:
+
+\begin{enumerate}
+    \item Implement and evaluate CNN architectures using pretrained
+    weights, examining the effect of freezing a backbone and
+    fine-tuning part of it.
+
+    \item Investigate Vision Transformer architectures as an alternative
+    to conventional convolutional feature extraction.
+
+    \item Construct a hybrid architecture that combines CNN and
+    Transformer feature representations, and evaluate whether feature
+    fusion provides an advantage over the individual approaches.
+
+    \item Apply data augmentation and balanced sampling strategies
+    during training, while keeping the model-specific preprocessing
+    requirements explicit.
+
+    \item Use stratified five-fold cross-validation to compare model
+    performance and observe variation across different data partitions.
+
+    \item Evaluate the strongest cross-validation candidate on a
+    separate held-out test set under different Gaussian blur conditions
+    to investigate robustness to image degradation.
+\end{enumerate}
+
+\section{Experimental Approaches}
+
+Five model configurations are investigated in this study.
+
+\begin{itemize}
+    \item \textbf{MobileNetV2:} a lightweight CNN used to compare
+    frozen-backbone training with partial fine-tuning.
+
+    \item \textbf{EfficientNetB3:} a CNN evaluated using a transfer-learning
+    strategy that includes classifier training followed by partial
+    backbone fine-tuning.
+
+    \item \textbf{ViT-Tiny:} a Vision Transformer that represents an
+    image as a sequence of patches and uses self-attention to process
+    their relationships.
+
+    \item \textbf{Swin-Tiny:} a hierarchical Vision Transformer that
+    applies attention within local windows and combines information
+    across different image scales.
+
+    \item \textbf{Hybrid MobileNetV2--ViT-Tiny:} a model that extracts
+    features using both a CNN and a Vision Transformer, concatenates
+    their representations, and learns a classification head over the
+    combined features.
+\end{itemize}
+
+All five approaches use pretrained ImageNet weights as the starting
+point for feature extraction. Their training strategies are not
+identical: the CNN experiments investigate fine-tuning, while the
+Transformer and hybrid experiments use frozen pretrained feature
+extractors with trainable classification layers.
+
+\begin{conceptbox}{Transfer learning}
+Transfer learning reuses knowledge learned from a source task to help
+solve a different target task. In this project, the architectures begin
+with weights pretrained on ImageNet. Instead of learning all visual
+features from random initialization, the experiments adapt pretrained
+representations to the three target classes. A frozen backbone keeps
+its pretrained weights fixed, whereas fine-tuning updates selected
+backbone layers using the target dataset.
+\end{conceptbox}
+
+\section{Evaluation Strategy}
+
+The dataset is divided into training, validation, and official test
+partitions. The training and validation partitions contain a combined
+1,167 images and form the development data used for five-fold
+cross-validation. The official test partition contains 128 images and
+is kept separate from this cross-validation process.
+
+The five-fold procedure provides multiple training and validation
+evaluations using stratified partitions. This makes it possible to
+report both the average performance and the variation between folds,
+rather than relying on a single partition.
+
+The principal comparison uses accuracy, macro precision, macro recall,
+and macro F1-score. The mean and sample standard deviation are reported
+across the five folds. Weighted F1-score is included only for models
+whose saved fold results contain that metric.
+
+\begin{conceptbox}{Stratified five-fold cross-validation}
+In five-fold cross-validation, the development data is divided into
+five partitions, or folds. Each experiment trains on four folds and
+evaluates on the remaining fold, repeating the process until every
+fold has served as the validation partition. Stratification aims to
+preserve the class proportions across these partitions.
+
+The mean summarizes the average fold performance, while the sample
+standard deviation describes how much the measured performance varies
+between folds. A lower standard deviation indicates more consistent
+results across the evaluated partitions, although it does not by
+itself guarantee generalization to every possible dataset.
+\end{conceptbox}
+
+After cross-validation, Swin-Tiny is selected for a separate robustness
+experiment because it achieves the highest mean accuracy among the
+five evaluated configurations. For this experiment, the five trained
+Swin-Tiny fold models are combined into an ensemble by averaging their
+predicted class probabilities. The ensemble is evaluated on the
+official test partition using clean images and three Gaussian blur
+conditions.
+
+These official-test results are reported separately from the
+cross-validation results. They therefore describe the performance of
+the five-model ensemble under the specified test conditions, rather
+than the performance of one individual cross-validation fold.
+
+\section{Overview of Cross-Validation Results}
+
+Table~\ref{tab:intro_cv_summary} provides an initial overview of the
+five model configurations. The reported values are percentages and
+represent the mean and sample standard deviation across the five folds.
+
+\begin{table}[H]
+    \centering
+    \caption{Summary of five-fold cross-validation performance.}
+    \label{tab:intro_cv_summary}
+    \small
+    \begin{tabular}{lcc}
+        \toprule
+        \textbf{Model} &
+        \textbf{Accuracy (\%)} &
+        \textbf{Macro F1 (\%)} \\
+        \midrule
+        MobileNetV2 (fine-tuned) &
+        $93.15 \pm 1.08$ &
+        $93.15 \pm 1.07$ \\
+
+        EfficientNetB3 &
+        $91.43 \pm 1.57$ &
+        $91.46 \pm 1.57$ \\
+
+        ViT-Tiny &
+        $89.98 \pm 1.86$ &
+        $89.99 \pm 1.87$ \\
+
+        Swin-Tiny &
+        $\mathbf{95.80 \pm 0.93}$ &
+        $\mathbf{95.80 \pm 0.93}$ \\
+
+        Hybrid MobileNetV2--ViT-Tiny &
+        $94.00 \pm 2.34$ &
+        $94.03 \pm 2.32$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Among the evaluated configurations, Swin-Tiny obtains the highest
+mean accuracy and macro F1-score, while also showing relatively low
+variation across the five folds. The hybrid model achieves the second
+highest mean accuracy, but its fold-to-fold variation is larger.
+MobileNetV2 also provides a competitive result, while EfficientNetB3
+and ViT-Tiny obtain lower mean scores in this experimental setting.
+
+These observations provide an initial comparison rather than a complete
+explanation of model behavior. The following chapters examine the
+dataset, augmentation procedures, architectures, training strategies,
+and evaluation results in greater detail.
+
+\section{Organization of the Report}
+
+The remainder of this report is organized as follows:
+
+\begin{itemize}
+    \item Chapter~\ref{chap:dataset} describes the dataset, its class
+    distribution, image characteristics, and experimental partitions.
+
+    \item Chapter~\ref{chap:augmentation} presents the augmentation,
+    balanced sampling, and preprocessing procedures used by the
+    different training pipelines.
+
+    \item Chapter~\ref{chap:cnn} describes the MobileNetV2 and
+    EfficientNetB3 experiments, including their transfer-learning
+    strategies and results.
+
+    \item Chapter~\ref{chap:transformers} investigates ViT-Tiny and
+    Swin-Tiny and discusses their architectures and experimental
+    performance.
+
+    \item Chapter~\ref{chap:hybrid} presents the hybrid
+    MobileNetV2--ViT-Tiny architecture and its feature-fusion strategy.
+
+    \item Chapter~\ref{chap:comparison} compares the five
+    configurations using their cross-validation results and
+    computational characteristics.
+
+    \item Chapter~\ref{chap:robustness} evaluates the Swin-Tiny
+    ensemble on the official test set under Gaussian blur.
+
+    \item Chapter~\ref{chap:discussion} discusses the overall findings,
+    trade-offs, and methodological limitations.
+
+    \item Chapter~\ref{chap:conclusion} summarizes the conclusions
+    and identifies possible directions for further work.
+\end{itemize}
