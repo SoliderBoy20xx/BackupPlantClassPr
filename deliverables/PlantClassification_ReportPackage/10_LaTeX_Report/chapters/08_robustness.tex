@@ -1,15 +1,209 @@
 \chapter{Robustness Evaluation Under Gaussian Blur}
+\label{chap:robustness}
 
-\section{Evaluation Protocol}
+\section{Introduction}
 
-\section{Gaussian Blur Conditions}
+A model's classification performance on clean images does not necessarily reflect how well it behaves when image quality is degraded. In practical image-classification settings, visual information may be affected by blur, reduced sharpness, or other acquisition conditions.
 
-\section{Official Test Set and Ensemble Strategy}
+This chapter evaluates the robustness of the selected Swin-Tiny model under different levels of Gaussian blur. The objective is to examine how progressively stronger smoothing affects classification performance and whether particular classes become more difficult to distinguish.
 
-\section{Quantitative Results}
+The evaluation uses the official test set, which contains 128 images and was kept separate from the five-fold cross-validation experiments. The results presented here therefore represent a separate held-out test evaluation rather than additional cross-validation results.
+
+\section{Evaluation Methodology}
+
+\subsection{Swin-Tiny Ensemble}
+
+The robustness evaluation uses the five Swin-Tiny checkpoints obtained from the five-fold training procedure.
+
+For each test image, every checkpoint produces a probability distribution over the three classes. The five probability distributions are averaged, and the class with the highest average probability is selected as the final prediction.
+
+This probability-averaging procedure combines the predictions of the five fold-trained models before making the final classification decision. It is distinct from evaluating each checkpoint independently.
+
+\subsection{Gaussian Blur Conditions}
+
+Gaussian blur was applied to the official test images at evaluation time. Four conditions were considered, ranging from unmodified images to strong blur.
+
+\begin{table}[H]
+    \centering
+    \caption{Gaussian blur configurations used in the robustness evaluation.}
+    \label{tab:blur-configurations}
+    \begin{tabular}{lcc}
+        \toprule
+        \textbf{Condition} & \textbf{Kernel size} & \textbf{Sigma} \\
+        \midrule
+        Clean & None & None \\
+        Mild & 3 & 0.6 \\
+        Moderate & 5 & 1.2 \\
+        Strong & 7 & 2.0 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+The clean condition provides the reference performance without additional blur. The remaining conditions progressively increase the blur strength through larger Gaussian kernels and higher sigma values.
+
+The blur transformation was used only during evaluation. The model was not retrained using blurred versions of the test images.
+
+\section{Overall Results}
+
+Table~\ref{tab:blur-results} presents the ensemble's performance under the four evaluation conditions.
+
+\begin{table}[H]
+    \centering
+    \caption{Swin-Tiny ensemble performance on the official test set under different Gaussian blur conditions. All metrics are percentages.}
+    \label{tab:blur-results}
+    \small
+    \begin{tabular}{lccccc}
+        \toprule
+        \textbf{Condition} &
+        \textbf{Accuracy} &
+        \textbf{Macro P} &
+        \textbf{Macro R} &
+        \textbf{Macro F1} &
+        \textbf{Accuracy change} \\
+        \midrule
+        Clean &
+        92.97 &
+        93.08 &
+        93.00 &
+        92.97 &
+        Reference \\
+        Mild &
+        93.75 &
+        93.88 &
+        93.78 &
+        93.80 &
+        +0.78 pp \\
+        Moderate &
+        92.19 &
+        92.43 &
+        92.21 &
+        92.22 &
+        -0.78 pp \\
+        Strong &
+        84.38 &
+        87.26 &
+        84.44 &
+        84.16 &
+        -8.59 pp \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+The results show that the ensemble maintained relatively stable performance under mild and moderate blur. Mild blur produced a small increase in accuracy, from 92.97\% to 93.75\%. Moderate blur resulted in an accuracy of 92.19\%, which remained close to the clean-image result.
+
+The strongest blur condition produced a considerably different outcome. Accuracy decreased to 84.38\%, representing an 8.59 percentage-point reduction relative to clean evaluation. Macro precision, macro recall, and macro F1-score also declined.
+
+These results indicate that the model tolerated the two weaker blur conditions relatively well, while strong blur substantially affected its classification performance.
 
 \section{Confusion Matrix Analysis}
 
-\section{Interpretation of Robustness}
+The confusion matrices provide further information about how the classification errors changed as blur intensity increased.
 
-% Distinguish official-test ensemble results from cross-validation.
+The class order used in all matrices is:
+\textit{angular leaf spot}, \textit{bean rust}, and \textit{healthy}.
+Rows represent the true classes, while columns represent the predicted classes.
+
+\subsection{Clean Images}
+
+\[
+\begin{bmatrix}
+41 & 2 & 0 \\
+5 & 37 & 1 \\
+0 & 1 & 41
+\end{bmatrix}
+\]
+
+Under clean evaluation, the ensemble correctly classified most images in all three classes. The main errors involved bean rust images predicted as angular leaf spot.
+
+\subsection{Mild Blur}
+
+\[
+\begin{bmatrix}
+39 & 4 & 0 \\
+2 & 40 & 1 \\
+0 & 1 & 41
+\end{bmatrix}
+\]
+
+Under mild blur, the number of correctly classified bean rust images increased from 37 to 40. At the same time, some angular leaf spot images were predicted as bean rust.
+
+The overall accuracy increased slightly, but the confusion matrix shows that the predictions did not simply improve uniformly across all classes. Instead, the distribution of errors changed between classes.
+
+\subsection{Moderate Blur}
+
+\[
+\begin{bmatrix}
+41 & 2 & 0 \\
+5 & 37 & 1 \\
+1 & 1 & 40
+\end{bmatrix}
+\]
+
+The moderate-blur confusion matrix remained close to the clean condition. The number of correctly classified angular leaf spot and bean rust images returned to the same values observed under clean evaluation, while one additional healthy image was misclassified.
+
+This supports the observation that moderate blur had a limited overall effect on the ensemble in this test.
+
+\subsection{Strong Blur}
+
+\[
+\begin{bmatrix}
+42 & 1 & 0 \\
+15 & 27 & 1 \\
+2 & 1 & 39
+\end{bmatrix}
+\]
+
+Strong blur produced the most significant change in the confusion matrix. The most notable effect concerned the bean rust class: 15 bean rust images were incorrectly classified as angular leaf spot.
+
+This confusion indicates that strong smoothing affected the model's ability to distinguish visual characteristics associated with these two disease classes. The healthy class also experienced some additional errors, although its performance remained comparatively stronger than that of bean rust.
+
+The increase in bean rust misclassification provides a more specific explanation for the overall accuracy reduction observed under strong blur.
+
+\section{Visual Results}
+
+The robustness experiment also produced visual summaries of the metric changes and confusion matrices.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\textwidth]{../08_Robustness_Evaluation/swin_blur_robustness.png}
+    \caption{Swin-Tiny ensemble performance under clean, mild, moderate, and strong Gaussian blur conditions.}
+    \label{fig:swin-blur-robustness}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{../08_Robustness_Evaluation/swin_blur_confusion_matrices.png}
+    \caption{Confusion matrices for the Swin-Tiny ensemble under clean, mild, moderate, and strong Gaussian blur conditions.}
+    \label{fig:swin-blur-confusion-matrices}
+\end{figure}
+
+The visual results complement the numerical analysis. In particular, the confusion matrices make the strong-blur errors easier to identify, while the performance plot summarizes the difference between the relatively stable weaker conditions and the substantial decline under strong blur.
+
+\section{Discussion of Robustness Findings}
+
+Three main observations can be drawn from this experiment.
+
+\begin{enumerate}
+    \item \textbf{Mild blur produced a small observed improvement.}
+    Accuracy increased by 0.78 percentage points compared with clean evaluation. This is a result observed on this particular test set and should not be interpreted as evidence that adding blur generally improves model performance.
+
+    \item \textbf{Moderate blur had a limited effect.}
+    Accuracy decreased by only 0.78 percentage points relative to the clean condition. The corresponding confusion matrix also remained broadly similar to the clean-image matrix.
+
+    \item \textbf{Strong blur caused a substantial performance decline.}
+    Accuracy fell by 8.59 percentage points. The confusion matrix identified bean rust as the most affected class, with 15 bean rust images classified as angular leaf spot.
+\end{enumerate}
+
+Taken together, these observations suggest that the Swin-Tiny ensemble was reasonably robust to the weaker Gaussian blur conditions tested here, but its performance deteriorated when the degradation became strong enough to remove or obscure important visual information.
+
+The experiment also illustrates why overall accuracy alone is not sufficient for understanding robustness. The confusion matrices reveal that the decline under strong blur was not distributed evenly across the classes. Bean rust was particularly affected, which would be less apparent from the aggregate accuracy value alone.
+
+\section{Chapter Conclusion}
+
+The Gaussian blur experiment evaluated the selected Swin-Tiny ensemble on the held-out official test set under four image conditions.
+
+The ensemble achieved 92.97\% accuracy on clean images. Mild blur resulted in a small increase to 93.75\%, while moderate blur produced a similar result of 92.19\%. Strong blur reduced accuracy to 84.38\%, with a notable increase in bean rust images misclassified as angular leaf spot.
+
+The findings demonstrate that the model's robustness depended on the severity of the image degradation. The weaker blur conditions had limited impact on overall performance, whereas strong blur substantially reduced classification accuracy and exposed a specific confusion between the two disease classes.
+
+This evaluation therefore adds an important perspective to the cross-validation comparison: strong performance on the original images does not guarantee equal performance when the visual information is substantially degraded.

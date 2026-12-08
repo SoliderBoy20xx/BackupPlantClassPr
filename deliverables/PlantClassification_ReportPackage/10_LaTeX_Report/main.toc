@@ -12,58 +12,102 @@
 \contentsline {section}{\numberline {2.4}Image Properties and Examples}{8}{section.2.4}%
 \contentsline {section}{\numberline {2.5}Data Preparation and Experimental Separation}{9}{section.2.5}%
 \contentsline {section}{\numberline {2.6}Summary}{9}{section.2.6}%
-\contentsline {chapter}{\numberline {3}Data Augmentation and Preprocessing}{11}{chapter.3}%
+\contentsline {chapter}{\numberline {3}Data Augmentation}{11}{chapter.3}%
 \contentsline {section}{\numberline {3.1}Purpose of Data Augmentation}{11}{section.3.1}%
-\contentsline {section}{\numberline {3.2}TensorFlow Augmentation Pipeline}{11}{section.3.2}%
-\contentsline {section}{\numberline {3.3}PyTorch Augmentation Pipeline}{11}{section.3.3}%
-\contentsline {section}{\numberline {3.4}Balanced Sampling Strategy}{11}{section.3.4}%
-\contentsline {section}{\numberline {3.5}Model-Specific Preprocessing and Normalization}{11}{section.3.5}%
-\contentsline {chapter}{\numberline {4}Convolutional Neural Network Experiments}{12}{chapter.4}%
-\contentsline {section}{\numberline {4.1}MobileNetV2}{12}{section.4.1}%
-\contentsline {subsection}{\numberline {4.1.1}Architecture and Transfer Learning}{12}{subsection.4.1.1}%
-\contentsline {subsection}{\numberline {4.1.2}Frozen Backbone Strategy}{12}{subsection.4.1.2}%
-\contentsline {subsection}{\numberline {4.1.3}Fine-Tuning Strategy}{12}{subsection.4.1.3}%
-\contentsline {subsection}{\numberline {4.1.4}Results and Interpretation}{12}{subsection.4.1.4}%
-\contentsline {section}{\numberline {4.2}EfficientNetB3}{12}{section.4.2}%
-\contentsline {subsection}{\numberline {4.2.1}Architecture and Training Strategy}{12}{subsection.4.2.1}%
-\contentsline {subsection}{\numberline {4.2.2}Results and Interpretation}{12}{subsection.4.2.2}%
-\contentsline {chapter}{\numberline {5}Vision Transformer Experiments}{13}{chapter.5}%
-\contentsline {section}{\numberline {5.1}Transformer-Based Image Classification}{13}{section.5.1}%
-\contentsline {section}{\numberline {5.2}ViT-Tiny}{13}{section.5.2}%
-\contentsline {subsection}{\numberline {5.2.1}Architecture and Transfer Learning}{13}{subsection.5.2.1}%
-\contentsline {subsection}{\numberline {5.2.2}Training Configuration}{13}{subsection.5.2.2}%
-\contentsline {subsection}{\numberline {5.2.3}Results and Interpretation}{13}{subsection.5.2.3}%
-\contentsline {section}{\numberline {5.3}Swin-Tiny}{13}{section.5.3}%
-\contentsline {subsection}{\numberline {5.3.1}Hierarchical Vision Transformer Architecture}{13}{subsection.5.3.1}%
-\contentsline {subsection}{\numberline {5.3.2}Training Configuration}{13}{subsection.5.3.2}%
-\contentsline {subsection}{\numberline {5.3.3}Results and Interpretation}{13}{subsection.5.3.3}%
-\contentsline {chapter}{\numberline {6}Hybrid CNN--Transformer Architecture}{14}{chapter.6}%
-\contentsline {section}{\numberline {6.1}Motivation for Feature Fusion}{14}{section.6.1}%
-\contentsline {section}{\numberline {6.2}Hybrid Architecture}{14}{section.6.2}%
-\contentsline {section}{\numberline {6.3}Feature Extraction and Fusion}{14}{section.6.3}%
-\contentsline {section}{\numberline {6.4}Training Configuration}{14}{section.6.4}%
-\contentsline {section}{\numberline {6.5}Results and Interpretation}{14}{section.6.5}%
-\contentsline {chapter}{\numberline {7}Comparative Evaluation}{15}{chapter.7}%
-\contentsline {section}{\numberline {7.1}Cross-Validation Results}{15}{section.7.1}%
-\contentsline {section}{\numberline {7.2}Accuracy and Macro-Averaged Metrics}{15}{section.7.2}%
-\contentsline {section}{\numberline {7.3}Performance Stability Across Folds}{15}{section.7.3}%
-\contentsline {section}{\numberline {7.4}Model Complexity and Computational Cost}{15}{section.7.4}%
-\contentsline {section}{\numberline {7.5}Comparative Interpretation}{15}{section.7.5}%
-\contentsline {chapter}{\numberline {8}Robustness Evaluation Under Gaussian Blur}{16}{chapter.8}%
-\contentsline {section}{\numberline {8.1}Evaluation Protocol}{16}{section.8.1}%
-\contentsline {section}{\numberline {8.2}Gaussian Blur Conditions}{16}{section.8.2}%
-\contentsline {section}{\numberline {8.3}Official Test Set and Ensemble Strategy}{16}{section.8.3}%
-\contentsline {section}{\numberline {8.4}Quantitative Results}{16}{section.8.4}%
-\contentsline {section}{\numberline {8.5}Confusion Matrix Analysis}{16}{section.8.5}%
-\contentsline {section}{\numberline {8.6}Interpretation of Robustness}{16}{section.8.6}%
-\contentsline {chapter}{\numberline {9}General Discussion and Limitations}{17}{chapter.9}%
-\contentsline {section}{\numberline {9.1}Comparison of Learning Approaches}{17}{section.9.1}%
-\contentsline {section}{\numberline {9.2}CNNs Versus Vision Transformers}{17}{section.9.2}%
-\contentsline {section}{\numberline {9.3}The Hybrid Model: Benefits and Trade-Offs}{17}{section.9.3}%
-\contentsline {section}{\numberline {9.4}Computational Constraints}{17}{section.9.4}%
-\contentsline {section}{\numberline {9.5}Methodological Limitations}{17}{section.9.5}%
-\contentsline {chapter}{\numberline {10}Conclusion and Future Work}{18}{chapter.10}%
-\contentsline {section}{\numberline {10.1}Summary of Findings}{18}{section.10.1}%
-\contentsline {section}{\numberline {10.2}Main Conclusions}{18}{section.10.2}%
-\contentsline {section}{\numberline {10.3}Lessons from the Experiments}{18}{section.10.3}%
-\contentsline {section}{\numberline {10.4}Potential Future Improvements}{18}{section.10.4}%
+\contentsline {section}{\numberline {3.2}Geometric Transformations}{11}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Photometric Transformations}{13}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Framework-Specific Augmentation Pipelines}{13}{section.3.4}%
+\contentsline {subsection}{\numberline {3.4.1}TensorFlow Pipeline for CNN Experiments}{14}{subsection.3.4.1}%
+\contentsline {subsection}{\numberline {3.4.2}PyTorch Pipeline for Transformer Experiments}{14}{subsection.3.4.2}%
+\contentsline {section}{\numberline {3.5}Balanced Sampling During Training}{15}{section.3.5}%
+\contentsline {section}{\numberline {3.6}Gaussian Blur for Robustness Evaluation}{15}{section.3.6}%
+\contentsline {section}{\numberline {3.7}Summary}{16}{section.3.7}%
+\contentsline {chapter}{\numberline {4}Convolutional Neural Network Experiments}{17}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Introduction}{17}{section.4.1}%
+\contentsline {section}{\numberline {4.2}MobileNetV2: Frozen Backbone and Fine-Tuning}{18}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}Architecture and Classification Head}{18}{subsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.2.2}Experimental Strategy}{18}{subsection.4.2.2}%
+\contentsline {paragraph}{Strategy A: Frozen backbone}{18}{section*.12}%
+\contentsline {paragraph}{Strategy B: Fine-tuned backbone}{18}{section*.13}%
+\contentsline {subsection}{\numberline {4.2.3}Comparison of the Two Strategies}{19}{subsection.4.2.3}%
+\contentsline {subsection}{\numberline {4.2.4}Five-Fold Cross-Validation Results}{19}{subsection.4.2.4}%
+\contentsline {subsection}{\numberline {4.2.5}MobileNetV2 Findings and Decision}{21}{subsection.4.2.5}%
+\contentsline {section}{\numberline {4.3}EfficientNetB3}{21}{section.4.3}%
+\contentsline {subsection}{\numberline {4.3.1}Architecture and Classification Head}{21}{subsection.4.3.1}%
+\contentsline {subsection}{\numberline {4.3.2}Training Strategy}{22}{subsection.4.3.2}%
+\contentsline {subsection}{\numberline {4.3.3}Five-Fold Cross-Validation Results}{22}{subsection.4.3.3}%
+\contentsline {subsection}{\numberline {4.3.4}EfficientNetB3 Findings}{23}{subsection.4.3.4}%
+\contentsline {section}{\numberline {4.4}CNN Experiment Comparison}{24}{section.4.4}%
+\contentsline {chapter}{\numberline {5}Vision Transformer Experiments}{25}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Introduction}{25}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Vision Transformer: ViT-Tiny}{25}{section.5.2}%
+\contentsline {subsection}{\numberline {5.2.1}Architecture}{25}{subsection.5.2.1}%
+\contentsline {subsection}{\numberline {5.2.2}Training Configuration}{26}{subsection.5.2.2}%
+\contentsline {subsection}{\numberline {5.2.3}Five-Fold Cross-Validation Results}{26}{subsection.5.2.3}%
+\contentsline {section}{\numberline {5.3}Swin Transformer: Swin-Tiny}{28}{section.5.3}%
+\contentsline {subsection}{\numberline {5.3.1}Architecture}{28}{subsection.5.3.1}%
+\contentsline {subsection}{\numberline {5.3.2}Training Configuration}{28}{subsection.5.3.2}%
+\contentsline {subsection}{\numberline {5.3.3}Five-Fold Cross-Validation Results}{29}{subsection.5.3.3}%
+\contentsline {subsection}{\numberline {5.3.4}Swin-Tiny Findings}{30}{subsection.5.3.4}%
+\contentsline {section}{\numberline {5.4}Comparison of the Transformer Architectures}{30}{section.5.4}%
+\contentsline {section}{\numberline {5.5}Conclusion}{31}{section.5.5}%
+\contentsline {chapter}{\numberline {6}Hybrid CNN--Transformer Architecture}{32}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Motivation}{32}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Hybrid Architecture}{32}{section.6.2}%
+\contentsline {subsection}{\numberline {6.2.1}Feature Extractors}{32}{subsection.6.2.1}%
+\contentsline {subsection}{\numberline {6.2.2}Normalization and Feature Fusion}{33}{subsection.6.2.2}%
+\contentsline {subsection}{\numberline {6.2.3}Classification Head}{33}{subsection.6.2.3}%
+\contentsline {section}{\numberline {6.3}Training Methodology}{34}{section.6.3}%
+\contentsline {subsection}{\numberline {6.3.1}Transfer Learning Strategy}{34}{subsection.6.3.1}%
+\contentsline {subsection}{\numberline {6.3.2}Computational Cost}{35}{subsection.6.3.2}%
+\contentsline {section}{\numberline {6.4}Five-Fold Cross-Validation Results}{35}{section.6.4}%
+\contentsline {subsection}{\numberline {6.4.1}Fold-Level Performance}{36}{subsection.6.4.1}%
+\contentsline {subsection}{\numberline {6.4.2}Training Duration}{36}{subsection.6.4.2}%
+\contentsline {section}{\numberline {6.5}Interpretation and Comparison}{37}{section.6.5}%
+\contentsline {section}{\numberline {6.6}Conclusion}{37}{section.6.6}%
+\contentsline {chapter}{\numberline {7}Comparative Evaluation of the Models}{38}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Introduction}{38}{section.7.1}%
+\contentsline {section}{\numberline {7.2}Comparison Methodology}{38}{section.7.2}%
+\contentsline {subsection}{\numberline {7.2.1}Experimental comparability}{39}{subsection.7.2.1}%
+\contentsline {section}{\numberline {7.3}Overall Predictive Performance}{39}{section.7.3}%
+\contentsline {section}{\numberline {7.4}Performance Consistency Across Folds}{40}{section.7.4}%
+\contentsline {section}{\numberline {7.5}Architectural Complexity}{41}{section.7.5}%
+\contentsline {section}{\numberline {7.6}Recorded Training Time}{42}{section.7.6}%
+\contentsline {section}{\numberline {7.7}Overall Model Assessment}{42}{section.7.7}%
+\contentsline {subsection}{\numberline {7.7.1}Swin-Tiny: Highest Predictive Performance}{42}{subsection.7.7.1}%
+\contentsline {subsection}{\numberline {7.7.2}MobileNetV2: Consistent CNN Performance}{43}{subsection.7.7.2}%
+\contentsline {subsection}{\numberline {7.7.3}Hybrid: Competitive Feature Fusion}{43}{subsection.7.7.3}%
+\contentsline {subsection}{\numberline {7.7.4}EfficientNetB3 and ViT-Tiny}{43}{subsection.7.7.4}%
+\contentsline {section}{\numberline {7.8}Model Selection}{43}{section.7.8}%
+\contentsline {section}{\numberline {7.9}Conclusion}{44}{section.7.9}%
+\contentsline {chapter}{\numberline {8}Robustness Evaluation Under Gaussian Blur}{45}{chapter.8}%
+\contentsline {section}{\numberline {8.1}Introduction}{45}{section.8.1}%
+\contentsline {section}{\numberline {8.2}Evaluation Methodology}{45}{section.8.2}%
+\contentsline {subsection}{\numberline {8.2.1}Swin-Tiny Ensemble}{45}{subsection.8.2.1}%
+\contentsline {subsection}{\numberline {8.2.2}Gaussian Blur Conditions}{46}{subsection.8.2.2}%
+\contentsline {section}{\numberline {8.3}Overall Results}{46}{section.8.3}%
+\contentsline {section}{\numberline {8.4}Confusion Matrix Analysis}{47}{section.8.4}%
+\contentsline {subsection}{\numberline {8.4.1}Clean Images}{47}{subsection.8.4.1}%
+\contentsline {subsection}{\numberline {8.4.2}Mild Blur}{47}{subsection.8.4.2}%
+\contentsline {subsection}{\numberline {8.4.3}Moderate Blur}{47}{subsection.8.4.3}%
+\contentsline {subsection}{\numberline {8.4.4}Strong Blur}{48}{subsection.8.4.4}%
+\contentsline {section}{\numberline {8.5}Visual Results}{48}{section.8.5}%
+\contentsline {section}{\numberline {8.6}Discussion of Robustness Findings}{49}{section.8.6}%
+\contentsline {section}{\numberline {8.7}Chapter Conclusion}{50}{section.8.7}%
+\contentsline {chapter}{\numberline {9}General Discussion}{51}{chapter.9}%
+\contentsline {section}{\numberline {9.1}Introduction}{51}{section.9.1}%
+\contentsline {section}{\numberline {9.2}CNNs and Vision Transformers}{51}{section.9.2}%
+\contentsline {subsection}{\numberline {9.2.1}Convolutional Neural Networks}{51}{subsection.9.2.1}%
+\contentsline {subsection}{\numberline {9.2.2}Vision Transformers}{52}{subsection.9.2.2}%
+\contentsline {section}{\numberline {9.3}CNN--Transformer Feature Fusion}{52}{section.9.3}%
+\contentsline {subsection}{\numberline {9.3.1}Motivation and Architecture}{52}{subsection.9.3.1}%
+\contentsline {subsection}{\numberline {9.3.2}Observed Benefits}{53}{subsection.9.3.2}%
+\contentsline {subsection}{\numberline {9.3.3}Trade-offs and Limitations of the Hybrid Approach}{53}{subsection.9.3.3}%
+\contentsline {section}{\numberline {9.4}Interpreting the Gaussian Blur Evaluation}{54}{section.9.4}%
+\contentsline {section}{\numberline {9.5}Methodological Limitations}{54}{section.9.5}%
+\contentsline {subsection}{\numberline {9.5.1}Dataset Scope}{54}{subsection.9.5.1}%
+\contentsline {subsection}{\numberline {9.5.2}Different Backbone Training Strategies}{55}{subsection.9.5.2}%
+\contentsline {subsection}{\numberline {9.5.3}Differences Between Augmentation Pipelines}{55}{subsection.9.5.3}%
+\contentsline {subsection}{\numberline {9.5.4}Cross-Validation and Statistical Interpretation}{55}{subsection.9.5.4}%
+\contentsline {section}{\numberline {9.6}Overall Interpretation}{56}{section.9.6}%
+\contentsline {section}{\numberline {9.7}Conclusion}{56}{section.9.7}%

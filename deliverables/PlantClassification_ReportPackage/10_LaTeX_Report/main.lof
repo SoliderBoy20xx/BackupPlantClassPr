@@ -3,10 +3,17 @@
 \contentsline {figure}{\numberline {2.1}{\ignorespaces Distribution of the three classes across the saved dataset partitions.}}{8}{figure.caption.7}%
 \contentsline {figure}{\numberline {2.2}{\ignorespaces Representative images from the three bean-leaf categories in the dataset.}}{8}{figure.caption.8}%
 \addvspace {10\p@ }
+\contentsline {figure}{\numberline {3.1}{\ignorespaces Individual examples of the TensorFlow geometric and photometric augmentation operations used in the CNN experiments.}}{12}{figure.caption.9}%
+\contentsline {figure}{\numberline {3.2}{\ignorespaces Individual examples of the PyTorch geometric and photometric augmentation operations used in the Transformer experiments.}}{13}{figure.caption.10}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Training and validation history for fine-tuned MobileNetV2, fold 2.}}{20}{figure.caption.16}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces EfficientNetB3 training and validation history for fold 1, showing the frozen-backbone and fine-tuning stages.}}{23}{figure.caption.19}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {5.1}{\ignorespaces ViT-Tiny training and validation history for fold 1.}}{27}{figure.caption.23}%
+\contentsline {figure}{\numberline {5.2}{\ignorespaces Swin-Tiny training and validation history for fold 1.}}{29}{figure.caption.26}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\addvspace {10\p@ }
-\addvspace {10\p@ }
-\addvspace {10\p@ }
+\contentsline {figure}{\numberline {8.1}{\ignorespaces Swin-Tiny ensemble performance under clean, mild, moderate, and strong Gaussian blur conditions.}}{48}{figure.caption.38}%
+\contentsline {figure}{\numberline {8.2}{\ignorespaces Confusion matrices for the Swin-Tiny ensemble under clean, mild, moderate, and strong Gaussian blur conditions.}}{49}{figure.caption.39}%
 \addvspace {10\p@ }

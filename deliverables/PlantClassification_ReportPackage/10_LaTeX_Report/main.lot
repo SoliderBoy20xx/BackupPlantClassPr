@@ -4,10 +4,30 @@
 \contentsline {table}{\numberline {2.1}{\ignorespaces Number of images in the saved dataset partitions.}}{6}{table.caption.5}%
 \contentsline {table}{\numberline {2.2}{\ignorespaces Class distribution across the saved dataset partitions.}}{7}{table.caption.6}%
 \addvspace {10\p@ }
+\contentsline {table}{\numberline {3.1}{\ignorespaces Gaussian blur configurations used in the robustness evaluation.}}{16}{table.caption.11}%
 \addvspace {10\p@ }
+\contentsline {table}{\numberline {4.1}{\ignorespaces Recorded MobileNetV2 frozen and fine-tuned comparison on fold 1.}}{19}{table.caption.14}%
+\contentsline {table}{\numberline {4.2}{\ignorespaces Five-fold cross-validation results for fine-tuned MobileNetV2. Values are percentages, reported as mean \(\pm \) sample standard deviation.}}{20}{table.caption.15}%
+\contentsline {table}{\numberline {4.3}{\ignorespaces MobileNetV2 fine-tuned confusion matrix for fold 1. Rows represent actual classes and columns represent predicted classes.}}{21}{table.caption.17}%
+\contentsline {table}{\numberline {4.4}{\ignorespaces Five-fold cross-validation results for EfficientNetB3. Values are percentages, reported as mean \(\pm \) sample standard deviation.}}{22}{table.caption.18}%
+\contentsline {table}{\numberline {4.5}{\ignorespaces EfficientNetB3 confusion matrix for fold 1. Rows represent actual classes and columns represent predicted classes.}}{23}{table.caption.20}%
+\contentsline {table}{\numberline {4.6}{\ignorespaces Summary of the two CNN experiments using five-fold cross-validation.}}{24}{table.caption.21}%
 \addvspace {10\p@ }
+\contentsline {table}{\numberline {5.1}{\ignorespaces Five-fold cross-validation results for ViT-Tiny. Values are percentages, reported as mean \(\pm \) sample standard deviation.}}{27}{table.caption.22}%
+\contentsline {table}{\numberline {5.2}{\ignorespaces ViT-Tiny confusion matrix for fold 1.}}{27}{table.caption.24}%
+\contentsline {table}{\numberline {5.3}{\ignorespaces Five-fold cross-validation results for Swin-Tiny. Values are percentages, reported as mean \(\pm \) sample standard deviation.}}{29}{table.caption.25}%
+\contentsline {table}{\numberline {5.4}{\ignorespaces Swin-Tiny confusion matrix for fold 1.}}{30}{table.caption.27}%
+\contentsline {table}{\numberline {5.5}{\ignorespaces Comparison of ViT-Tiny and Swin-Tiny across five validation folds. Values are percentages, reported as mean \(\pm \) sample standard deviation.}}{30}{table.caption.28}%
 \addvspace {10\p@ }
+\contentsline {table}{\numberline {6.1}{\ignorespaces Five-fold cross-validation results for the hybrid MobileNetV2--ViT-Tiny model. Values are percentages, reported as mean \(\pm \) sample standard deviation.}}{35}{table.caption.29}%
+\contentsline {table}{\numberline {6.2}{\ignorespaces Hybrid model accuracy across the five validation folds.}}{36}{table.caption.30}%
+\contentsline {table}{\numberline {6.3}{\ignorespaces Hybrid model fold-level results and training duration.}}{36}{table.caption.31}%
 \addvspace {10\p@ }
+\contentsline {table}{\numberline {7.1}{\ignorespaces Five-fold cross-validation comparison of all five architectures. Values are percentages, reported as mean \(\pm \) sample standard deviation.}}{40}{table.caption.32}%
+\contentsline {table}{\numberline {7.2}{\ignorespaces Accuracy and fold-to-fold variation across the five validation folds.}}{40}{table.caption.33}%
+\contentsline {table}{\numberline {7.3}{\ignorespaces Architecture complexity and trainable parameter information.}}{41}{table.caption.34}%
+\contentsline {table}{\numberline {7.4}{\ignorespaces Available total training durations across five folds.}}{42}{table.caption.35}%
 \addvspace {10\p@ }
-\addvspace {10\p@ }
+\contentsline {table}{\numberline {8.1}{\ignorespaces Gaussian blur configurations used in the robustness evaluation.}}{46}{table.caption.36}%
+\contentsline {table}{\numberline {8.2}{\ignorespaces Swin-Tiny ensemble performance on the official test set under different Gaussian blur conditions. All metrics are percentages.}}{46}{table.caption.37}%
 \addvspace {10\p@ }

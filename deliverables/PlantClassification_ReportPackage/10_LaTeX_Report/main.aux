@@ -41,76 +41,229 @@
 \newlabel{fig:dataset-examples@cref}{{[figure][2][2]2.2}{[1][8][]8}{}{}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {2.5}Data Preparation and Experimental Separation}{9}{section.2.5}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {2.6}Summary}{9}{section.2.6}\protected@file@percent }
-\@writefile{toc}{\contentsline {chapter}{\numberline {3}Data Augmentation and Preprocessing}{11}{chapter.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{\numberline {3}Data Augmentation}{11}{chapter.3}\protected@file@percent }
 \@writefile{lof}{\addvspace {10\p@ }}
 \@writefile{lot}{\addvspace {10\p@ }}
+\newlabel{chap:augmentation}{{3}{11}{Data Augmentation}{chapter.3}{}}
+\newlabel{chap:augmentation@cref}{{[chapter][3][]3}{[1][11][]11}{}{}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {3.1}Purpose of Data Augmentation}{11}{section.3.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {3.2}TensorFlow Augmentation Pipeline}{11}{section.3.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {3.3}PyTorch Augmentation Pipeline}{11}{section.3.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {3.4}Balanced Sampling Strategy}{11}{section.3.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {3.5}Model-Specific Preprocessing and Normalization}{11}{section.3.5}\protected@file@percent }
-\@writefile{toc}{\contentsline {chapter}{\numberline {4}Convolutional Neural Network Experiments}{12}{chapter.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3.2}Geometric Transformations}{11}{section.3.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3.1}{\ignorespaces Individual examples of the TensorFlow geometric and photometric augmentation operations used in the CNN experiments.}}{12}{figure.caption.9}\protected@file@percent }
+\newlabel{fig:augmentation-tensorflow}{{3.1}{12}{Individual examples of the TensorFlow geometric and photometric augmentation operations used in the CNN experiments}{figure.caption.9}{}}
+\newlabel{fig:augmentation-tensorflow@cref}{{[figure][1][3]3.1}{[1][12][]12}{}{}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3.2}{\ignorespaces Individual examples of the PyTorch geometric and photometric augmentation operations used in the Transformer experiments.}}{13}{figure.caption.10}\protected@file@percent }
+\newlabel{fig:augmentation-pytorch}{{3.2}{13}{Individual examples of the PyTorch geometric and photometric augmentation operations used in the Transformer experiments}{figure.caption.10}{}}
+\newlabel{fig:augmentation-pytorch@cref}{{[figure][2][3]3.2}{[1][12][]13}{}{}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {3.3}Photometric Transformations}{13}{section.3.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3.4}Framework-Specific Augmentation Pipelines}{13}{section.3.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4.1}TensorFlow Pipeline for CNN Experiments}{14}{subsection.3.4.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4.2}PyTorch Pipeline for Transformer Experiments}{14}{subsection.3.4.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3.5}Balanced Sampling During Training}{15}{section.3.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3.6}Gaussian Blur for Robustness Evaluation}{15}{section.3.6}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3.1}{\ignorespaces Gaussian blur configurations used in the robustness evaluation.}}{16}{table.caption.11}\protected@file@percent }
+\newlabel{tab:gaussian-blur-settings}{{3.1}{16}{Gaussian blur configurations used in the robustness evaluation}{table.caption.11}{}}
+\newlabel{tab:gaussian-blur-settings@cref}{{[table][1][3]3.1}{[1][15][]16}{}{}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {3.7}Summary}{16}{section.3.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{\numberline {4}Convolutional Neural Network Experiments}{17}{chapter.4}\protected@file@percent }
 \@writefile{lof}{\addvspace {10\p@ }}
 \@writefile{lot}{\addvspace {10\p@ }}
-\@writefile{toc}{\contentsline {section}{\numberline {4.1}MobileNetV2}{12}{section.4.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.1.1}Architecture and Transfer Learning}{12}{subsection.4.1.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.1.2}Frozen Backbone Strategy}{12}{subsection.4.1.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.1.3}Fine-Tuning Strategy}{12}{subsection.4.1.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.1.4}Results and Interpretation}{12}{subsection.4.1.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {4.2}EfficientNetB3}{12}{section.4.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.2.1}Architecture and Training Strategy}{12}{subsection.4.2.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.2.2}Results and Interpretation}{12}{subsection.4.2.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {chapter}{\numberline {5}Vision Transformer Experiments}{13}{chapter.5}\protected@file@percent }
+\newlabel{chap:cnn}{{4}{17}{Convolutional Neural Network Experiments}{chapter.4}{}}
+\newlabel{chap:cnn@cref}{{[chapter][4][]4}{[1][17][]17}{}{}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4.1}Introduction}{17}{section.4.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4.2}MobileNetV2: Frozen Backbone and Fine-Tuning}{18}{section.4.2}\protected@file@percent }
+\newlabel{sec:mobilenet}{{4.2}{18}{MobileNetV2: Frozen Backbone and Fine-Tuning}{section.4.2}{}}
+\newlabel{sec:mobilenet@cref}{{[section][2][4]4.2}{[1][17][]18}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2.1}Architecture and Classification Head}{18}{subsection.4.2.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2.2}Experimental Strategy}{18}{subsection.4.2.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Strategy A: Frozen backbone}{18}{section*.12}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Strategy B: Fine-tuned backbone}{18}{section*.13}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2.3}Comparison of the Two Strategies}{19}{subsection.4.2.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {4.1}{\ignorespaces Recorded MobileNetV2 frozen and fine-tuned comparison on fold 1.}}{19}{table.caption.14}\protected@file@percent }
+\newlabel{tab:mobilenet-strategy-comparison}{{4.1}{19}{Recorded MobileNetV2 frozen and fine-tuned comparison on fold 1}{table.caption.14}{}}
+\newlabel{tab:mobilenet-strategy-comparison@cref}{{[table][1][4]4.1}{[1][19][]19}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2.4}Five-Fold Cross-Validation Results}{19}{subsection.4.2.4}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {4.2}{\ignorespaces Five-fold cross-validation results for fine-tuned MobileNetV2. Values are percentages, reported as mean \(\pm \) sample standard deviation.}}{20}{table.caption.15}\protected@file@percent }
+\newlabel{tab:mobilenet-cv-results}{{4.2}{20}{Five-fold cross-validation results for fine-tuned MobileNetV2. Values are percentages, reported as mean \(\pm \) sample standard deviation}{table.caption.15}{}}
+\newlabel{tab:mobilenet-cv-results@cref}{{[table][2][4]4.2}{[1][19][]20}{}{}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.1}{\ignorespaces Training and validation history for fine-tuned MobileNetV2, fold 2.}}{20}{figure.caption.16}\protected@file@percent }
+\newlabel{fig:mobilenet-training}{{4.1}{20}{Training and validation history for fine-tuned MobileNetV2, fold 2}{figure.caption.16}{}}
+\newlabel{fig:mobilenet-training@cref}{{[figure][1][4]4.1}{[1][20][]20}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4.3}{\ignorespaces MobileNetV2 fine-tuned confusion matrix for fold 1. Rows represent actual classes and columns represent predicted classes.}}{21}{table.caption.17}\protected@file@percent }
+\newlabel{tab:mobilenet-confusion}{{4.3}{21}{MobileNetV2 fine-tuned confusion matrix for fold 1. Rows represent actual classes and columns represent predicted classes}{table.caption.17}{}}
+\newlabel{tab:mobilenet-confusion@cref}{{[table][3][4]4.3}{[1][20][]21}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2.5}MobileNetV2 Findings and Decision}{21}{subsection.4.2.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4.3}EfficientNetB3}{21}{section.4.3}\protected@file@percent }
+\newlabel{sec:efficientnet}{{4.3}{21}{EfficientNetB3}{section.4.3}{}}
+\newlabel{sec:efficientnet@cref}{{[section][3][4]4.3}{[1][21][]21}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3.1}Architecture and Classification Head}{21}{subsection.4.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3.2}Training Strategy}{22}{subsection.4.3.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3.3}Five-Fold Cross-Validation Results}{22}{subsection.4.3.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {4.4}{\ignorespaces Five-fold cross-validation results for EfficientNetB3. Values are percentages, reported as mean \(\pm \) sample standard deviation.}}{22}{table.caption.18}\protected@file@percent }
+\newlabel{tab:efficientnet-cv-results}{{4.4}{22}{Five-fold cross-validation results for EfficientNetB3. Values are percentages, reported as mean \(\pm \) sample standard deviation}{table.caption.18}{}}
+\newlabel{tab:efficientnet-cv-results@cref}{{[table][4][4]4.4}{[1][22][]22}{}{}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.2}{\ignorespaces EfficientNetB3 training and validation history for fold 1, showing the frozen-backbone and fine-tuning stages.}}{23}{figure.caption.19}\protected@file@percent }
+\newlabel{fig:efficientnet-training}{{4.2}{23}{EfficientNetB3 training and validation history for fold 1, showing the frozen-backbone and fine-tuning stages}{figure.caption.19}{}}
+\newlabel{fig:efficientnet-training@cref}{{[figure][2][4]4.2}{[1][23][]23}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4.5}{\ignorespaces EfficientNetB3 confusion matrix for fold 1. Rows represent actual classes and columns represent predicted classes.}}{23}{table.caption.20}\protected@file@percent }
+\newlabel{tab:efficientnet-confusion}{{4.5}{23}{EfficientNetB3 confusion matrix for fold 1. Rows represent actual classes and columns represent predicted classes}{table.caption.20}{}}
+\newlabel{tab:efficientnet-confusion@cref}{{[table][5][4]4.5}{[1][23][]23}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3.4}EfficientNetB3 Findings}{23}{subsection.4.3.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4.4}CNN Experiment Comparison}{24}{section.4.4}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {4.6}{\ignorespaces Summary of the two CNN experiments using five-fold cross-validation.}}{24}{table.caption.21}\protected@file@percent }
+\newlabel{tab:cnn-comparison}{{4.6}{24}{Summary of the two CNN experiments using five-fold cross-validation}{table.caption.21}{}}
+\newlabel{tab:cnn-comparison@cref}{{[table][6][4]4.6}{[1][24][]24}{}{}{}}
+\@writefile{toc}{\contentsline {chapter}{\numberline {5}Vision Transformer Experiments}{25}{chapter.5}\protected@file@percent }
 \@writefile{lof}{\addvspace {10\p@ }}
 \@writefile{lot}{\addvspace {10\p@ }}
-\@writefile{toc}{\contentsline {section}{\numberline {5.1}Transformer-Based Image Classification}{13}{section.5.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {5.2}ViT-Tiny}{13}{section.5.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.2.1}Architecture and Transfer Learning}{13}{subsection.5.2.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.2.2}Training Configuration}{13}{subsection.5.2.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.2.3}Results and Interpretation}{13}{subsection.5.2.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {5.3}Swin-Tiny}{13}{section.5.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.3.1}Hierarchical Vision Transformer Architecture}{13}{subsection.5.3.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.3.2}Training Configuration}{13}{subsection.5.3.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.3.3}Results and Interpretation}{13}{subsection.5.3.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {chapter}{\numberline {6}Hybrid CNN--Transformer Architecture}{14}{chapter.6}\protected@file@percent }
+\newlabel{chap:transformers}{{5}{25}{Vision Transformer Experiments}{chapter.5}{}}
+\newlabel{chap:transformers@cref}{{[chapter][5][]5}{[1][25][]25}{}{}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5.1}Introduction}{25}{section.5.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5.2}Vision Transformer: ViT-Tiny}{25}{section.5.2}\protected@file@percent }
+\newlabel{sec:vit-tiny}{{5.2}{25}{Vision Transformer: ViT-Tiny}{section.5.2}{}}
+\newlabel{sec:vit-tiny@cref}{{[section][2][5]5.2}{[1][25][]25}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2.1}Architecture}{25}{subsection.5.2.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2.2}Training Configuration}{26}{subsection.5.2.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2.3}Five-Fold Cross-Validation Results}{26}{subsection.5.2.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {5.1}{\ignorespaces Five-fold cross-validation results for ViT-Tiny. Values are percentages, reported as mean \(\pm \) sample standard deviation.}}{27}{table.caption.22}\protected@file@percent }
+\newlabel{tab:vit-results}{{5.1}{27}{Five-fold cross-validation results for ViT-Tiny. Values are percentages, reported as mean \(\pm \) sample standard deviation}{table.caption.22}{}}
+\newlabel{tab:vit-results@cref}{{[table][1][5]5.1}{[1][26][]27}{}{}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5.1}{\ignorespaces ViT-Tiny training and validation history for fold 1.}}{27}{figure.caption.23}\protected@file@percent }
+\newlabel{fig:vit-training}{{5.1}{27}{ViT-Tiny training and validation history for fold 1}{figure.caption.23}{}}
+\newlabel{fig:vit-training@cref}{{[figure][1][5]5.1}{[1][27][]27}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5.2}{\ignorespaces ViT-Tiny confusion matrix for fold 1.}}{27}{table.caption.24}\protected@file@percent }
+\newlabel{tab:vit-confusion}{{5.2}{27}{ViT-Tiny confusion matrix for fold 1}{table.caption.24}{}}
+\newlabel{tab:vit-confusion@cref}{{[table][2][5]5.2}{[1][27][]27}{}{}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5.3}Swin Transformer: Swin-Tiny}{28}{section.5.3}\protected@file@percent }
+\newlabel{sec:swin-tiny}{{5.3}{28}{Swin Transformer: Swin-Tiny}{section.5.3}{}}
+\newlabel{sec:swin-tiny@cref}{{[section][3][5]5.3}{[1][28][]28}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3.1}Architecture}{28}{subsection.5.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3.2}Training Configuration}{28}{subsection.5.3.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3.3}Five-Fold Cross-Validation Results}{29}{subsection.5.3.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {5.3}{\ignorespaces Five-fold cross-validation results for Swin-Tiny. Values are percentages, reported as mean \(\pm \) sample standard deviation.}}{29}{table.caption.25}\protected@file@percent }
+\newlabel{tab:swin-results}{{5.3}{29}{Five-fold cross-validation results for Swin-Tiny. Values are percentages, reported as mean \(\pm \) sample standard deviation}{table.caption.25}{}}
+\newlabel{tab:swin-results@cref}{{[table][3][5]5.3}{[1][29][]29}{}{}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5.2}{\ignorespaces Swin-Tiny training and validation history for fold 1.}}{29}{figure.caption.26}\protected@file@percent }
+\newlabel{fig:swin-training}{{5.2}{29}{Swin-Tiny training and validation history for fold 1}{figure.caption.26}{}}
+\newlabel{fig:swin-training@cref}{{[figure][2][5]5.2}{[1][29][]29}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5.4}{\ignorespaces Swin-Tiny confusion matrix for fold 1.}}{30}{table.caption.27}\protected@file@percent }
+\newlabel{tab:swin-confusion}{{5.4}{30}{Swin-Tiny confusion matrix for fold 1}{table.caption.27}{}}
+\newlabel{tab:swin-confusion@cref}{{[table][4][5]5.4}{[1][29][]30}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3.4}Swin-Tiny Findings}{30}{subsection.5.3.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5.4}Comparison of the Transformer Architectures}{30}{section.5.4}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {5.5}{\ignorespaces Comparison of ViT-Tiny and Swin-Tiny across five validation folds. Values are percentages, reported as mean \(\pm \) sample standard deviation.}}{30}{table.caption.28}\protected@file@percent }
+\newlabel{tab:transformer-comparison}{{5.5}{30}{Comparison of ViT-Tiny and Swin-Tiny across five validation folds. Values are percentages, reported as mean \(\pm \) sample standard deviation}{table.caption.28}{}}
+\newlabel{tab:transformer-comparison@cref}{{[table][5][5]5.5}{[1][30][]30}{}{}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5.5}Conclusion}{31}{section.5.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{\numberline {6}Hybrid CNN--Transformer Architecture}{32}{chapter.6}\protected@file@percent }
 \@writefile{lof}{\addvspace {10\p@ }}
 \@writefile{lot}{\addvspace {10\p@ }}
-\@writefile{toc}{\contentsline {section}{\numberline {6.1}Motivation for Feature Fusion}{14}{section.6.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {6.2}Hybrid Architecture}{14}{section.6.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {6.3}Feature Extraction and Fusion}{14}{section.6.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {6.4}Training Configuration}{14}{section.6.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {6.5}Results and Interpretation}{14}{section.6.5}\protected@file@percent }
-\@writefile{toc}{\contentsline {chapter}{\numberline {7}Comparative Evaluation}{15}{chapter.7}\protected@file@percent }
+\newlabel{chap:hybrid}{{6}{32}{Hybrid CNN--Transformer Architecture}{chapter.6}{}}
+\newlabel{chap:hybrid@cref}{{[chapter][6][]6}{[1][32][]32}{}{}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6.1}Motivation}{32}{section.6.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6.2}Hybrid Architecture}{32}{section.6.2}\protected@file@percent }
+\newlabel{sec:hybrid-architecture}{{6.2}{32}{Hybrid Architecture}{section.6.2}{}}
+\newlabel{sec:hybrid-architecture@cref}{{[section][2][6]6.2}{[1][32][]32}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2.1}Feature Extractors}{32}{subsection.6.2.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2.2}Normalization and Feature Fusion}{33}{subsection.6.2.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2.3}Classification Head}{33}{subsection.6.2.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6.3}Training Methodology}{34}{section.6.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.3.1}Transfer Learning Strategy}{34}{subsection.6.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.3.2}Computational Cost}{35}{subsection.6.3.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6.4}Five-Fold Cross-Validation Results}{35}{section.6.4}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {6.1}{\ignorespaces Five-fold cross-validation results for the hybrid MobileNetV2--ViT-Tiny model. Values are percentages, reported as mean \(\pm \) sample standard deviation.}}{35}{table.caption.29}\protected@file@percent }
+\newlabel{tab:hybrid-results}{{6.1}{35}{Five-fold cross-validation results for the hybrid MobileNetV2--ViT-Tiny model. Values are percentages, reported as mean \(\pm \) sample standard deviation}{table.caption.29}{}}
+\newlabel{tab:hybrid-results@cref}{{[table][1][6]6.1}{[1][35][]35}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.4.1}Fold-Level Performance}{36}{subsection.6.4.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {6.2}{\ignorespaces Hybrid model accuracy across the five validation folds.}}{36}{table.caption.30}\protected@file@percent }
+\newlabel{tab:hybrid-folds}{{6.2}{36}{Hybrid model accuracy across the five validation folds}{table.caption.30}{}}
+\newlabel{tab:hybrid-folds@cref}{{[table][2][6]6.2}{[1][35][]36}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.4.2}Training Duration}{36}{subsection.6.4.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {6.3}{\ignorespaces Hybrid model fold-level results and training duration.}}{36}{table.caption.31}\protected@file@percent }
+\newlabel{tab:hybrid-fold-times}{{6.3}{36}{Hybrid model fold-level results and training duration}{table.caption.31}{}}
+\newlabel{tab:hybrid-fold-times@cref}{{[table][3][6]6.3}{[1][36][]36}{}{}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6.5}Interpretation and Comparison}{37}{section.6.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6.6}Conclusion}{37}{section.6.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{\numberline {7}Comparative Evaluation of the Models}{38}{chapter.7}\protected@file@percent }
 \@writefile{lof}{\addvspace {10\p@ }}
 \@writefile{lot}{\addvspace {10\p@ }}
-\@writefile{toc}{\contentsline {section}{\numberline {7.1}Cross-Validation Results}{15}{section.7.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {7.2}Accuracy and Macro-Averaged Metrics}{15}{section.7.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {7.3}Performance Stability Across Folds}{15}{section.7.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {7.4}Model Complexity and Computational Cost}{15}{section.7.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {7.5}Comparative Interpretation}{15}{section.7.5}\protected@file@percent }
-\@writefile{toc}{\contentsline {chapter}{\numberline {8}Robustness Evaluation Under Gaussian Blur}{16}{chapter.8}\protected@file@percent }
+\newlabel{chap:comparison}{{7}{38}{Comparative Evaluation of the Models}{chapter.7}{}}
+\newlabel{chap:comparison@cref}{{[chapter][7][]7}{[1][38][]38}{}{}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {7.1}Introduction}{38}{section.7.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {7.2}Comparison Methodology}{38}{section.7.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.2.1}Experimental comparability}{39}{subsection.7.2.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {7.3}Overall Predictive Performance}{39}{section.7.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {7.1}{\ignorespaces Five-fold cross-validation comparison of all five architectures. Values are percentages, reported as mean \(\pm \) sample standard deviation.}}{40}{table.caption.32}\protected@file@percent }
+\newlabel{tab:all-model-results}{{7.1}{40}{Five-fold cross-validation comparison of all five architectures. Values are percentages, reported as mean \(\pm \) sample standard deviation}{table.caption.32}{}}
+\newlabel{tab:all-model-results@cref}{{[table][1][7]7.1}{[1][39][]40}{}{}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {7.4}Performance Consistency Across Folds}{40}{section.7.4}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {7.2}{\ignorespaces Accuracy and fold-to-fold variation across the five validation folds.}}{40}{table.caption.33}\protected@file@percent }
+\newlabel{tab:accuracy-stability}{{7.2}{40}{Accuracy and fold-to-fold variation across the five validation folds}{table.caption.33}{}}
+\newlabel{tab:accuracy-stability@cref}{{[table][2][7]7.2}{[1][40][]40}{}{}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {7.5}Architectural Complexity}{41}{section.7.5}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {7.3}{\ignorespaces Architecture complexity and trainable parameter information.}}{41}{table.caption.34}\protected@file@percent }
+\newlabel{tab:model-complexity}{{7.3}{41}{Architecture complexity and trainable parameter information}{table.caption.34}{}}
+\newlabel{tab:model-complexity@cref}{{[table][3][7]7.3}{[1][41][]41}{}{}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {7.6}Recorded Training Time}{42}{section.7.6}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {7.4}{\ignorespaces Available total training durations across five folds.}}{42}{table.caption.35}\protected@file@percent }
+\newlabel{tab:training-duration}{{7.4}{42}{Available total training durations across five folds}{table.caption.35}{}}
+\newlabel{tab:training-duration@cref}{{[table][4][7]7.4}{[1][42][]42}{}{}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {7.7}Overall Model Assessment}{42}{section.7.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.7.1}Swin-Tiny: Highest Predictive Performance}{42}{subsection.7.7.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.7.2}MobileNetV2: Consistent CNN Performance}{43}{subsection.7.7.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.7.3}Hybrid: Competitive Feature Fusion}{43}{subsection.7.7.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.7.4}EfficientNetB3 and ViT-Tiny}{43}{subsection.7.7.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {7.8}Model Selection}{43}{section.7.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {7.9}Conclusion}{44}{section.7.9}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{\numberline {8}Robustness Evaluation Under Gaussian Blur}{45}{chapter.8}\protected@file@percent }
 \@writefile{lof}{\addvspace {10\p@ }}
 \@writefile{lot}{\addvspace {10\p@ }}
-\@writefile{toc}{\contentsline {section}{\numberline {8.1}Evaluation Protocol}{16}{section.8.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {8.2}Gaussian Blur Conditions}{16}{section.8.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {8.3}Official Test Set and Ensemble Strategy}{16}{section.8.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {8.4}Quantitative Results}{16}{section.8.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {8.5}Confusion Matrix Analysis}{16}{section.8.5}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {8.6}Interpretation of Robustness}{16}{section.8.6}\protected@file@percent }
-\@writefile{toc}{\contentsline {chapter}{\numberline {9}General Discussion and Limitations}{17}{chapter.9}\protected@file@percent }
+\newlabel{chap:robustness}{{8}{45}{Robustness Evaluation Under Gaussian Blur}{chapter.8}{}}
+\newlabel{chap:robustness@cref}{{[chapter][8][]8}{[1][45][]45}{}{}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {8.1}Introduction}{45}{section.8.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {8.2}Evaluation Methodology}{45}{section.8.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.2.1}Swin-Tiny Ensemble}{45}{subsection.8.2.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.2.2}Gaussian Blur Conditions}{46}{subsection.8.2.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {8.1}{\ignorespaces Gaussian blur configurations used in the robustness evaluation.}}{46}{table.caption.36}\protected@file@percent }
+\newlabel{tab:blur-configurations}{{8.1}{46}{Gaussian blur configurations used in the robustness evaluation}{table.caption.36}{}}
+\newlabel{tab:blur-configurations@cref}{{[table][1][8]8.1}{[1][45][]46}{}{}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {8.3}Overall Results}{46}{section.8.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {8.2}{\ignorespaces Swin-Tiny ensemble performance on the official test set under different Gaussian blur conditions. All metrics are percentages.}}{46}{table.caption.37}\protected@file@percent }
+\newlabel{tab:blur-results}{{8.2}{46}{Swin-Tiny ensemble performance on the official test set under different Gaussian blur conditions. All metrics are percentages}{table.caption.37}{}}
+\newlabel{tab:blur-results@cref}{{[table][2][8]8.2}{[1][46][]46}{}{}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {8.4}Confusion Matrix Analysis}{47}{section.8.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.4.1}Clean Images}{47}{subsection.8.4.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.4.2}Mild Blur}{47}{subsection.8.4.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.4.3}Moderate Blur}{47}{subsection.8.4.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.4.4}Strong Blur}{48}{subsection.8.4.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {8.5}Visual Results}{48}{section.8.5}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {8.1}{\ignorespaces Swin-Tiny ensemble performance under clean, mild, moderate, and strong Gaussian blur conditions.}}{48}{figure.caption.38}\protected@file@percent }
+\newlabel{fig:swin-blur-robustness}{{8.1}{48}{Swin-Tiny ensemble performance under clean, mild, moderate, and strong Gaussian blur conditions}{figure.caption.38}{}}
+\newlabel{fig:swin-blur-robustness@cref}{{[figure][1][8]8.1}{[1][48][]48}{}{}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {8.2}{\ignorespaces Confusion matrices for the Swin-Tiny ensemble under clean, mild, moderate, and strong Gaussian blur conditions.}}{49}{figure.caption.39}\protected@file@percent }
+\newlabel{fig:swin-blur-confusion-matrices}{{8.2}{49}{Confusion matrices for the Swin-Tiny ensemble under clean, mild, moderate, and strong Gaussian blur conditions}{figure.caption.39}{}}
+\newlabel{fig:swin-blur-confusion-matrices@cref}{{[figure][2][8]8.2}{[1][48][]49}{}{}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {8.6}Discussion of Robustness Findings}{49}{section.8.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {8.7}Chapter Conclusion}{50}{section.8.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{\numberline {9}General Discussion}{51}{chapter.9}\protected@file@percent }
 \@writefile{lof}{\addvspace {10\p@ }}
 \@writefile{lot}{\addvspace {10\p@ }}
-\@writefile{toc}{\contentsline {section}{\numberline {9.1}Comparison of Learning Approaches}{17}{section.9.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {9.2}CNNs Versus Vision Transformers}{17}{section.9.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {9.3}The Hybrid Model: Benefits and Trade-Offs}{17}{section.9.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {9.4}Computational Constraints}{17}{section.9.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {9.5}Methodological Limitations}{17}{section.9.5}\protected@file@percent }
-\@writefile{toc}{\contentsline {chapter}{\numberline {10}Conclusion and Future Work}{18}{chapter.10}\protected@file@percent }
-\@writefile{lof}{\addvspace {10\p@ }}
-\@writefile{lot}{\addvspace {10\p@ }}
-\@writefile{toc}{\contentsline {section}{\numberline {10.1}Summary of Findings}{18}{section.10.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {10.2}Main Conclusions}{18}{section.10.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {10.3}Lessons from the Experiments}{18}{section.10.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {10.4}Potential Future Improvements}{18}{section.10.4}\protected@file@percent }
+\newlabel{chap:discussion}{{9}{51}{General Discussion}{chapter.9}{}}
+\newlabel{chap:discussion@cref}{{[chapter][9][]9}{[1][51][]51}{}{}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {9.1}Introduction}{51}{section.9.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {9.2}CNNs and Vision Transformers}{51}{section.9.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.2.1}Convolutional Neural Networks}{51}{subsection.9.2.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.2.2}Vision Transformers}{52}{subsection.9.2.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {9.3}CNN--Transformer Feature Fusion}{52}{section.9.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.3.1}Motivation and Architecture}{52}{subsection.9.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.3.2}Observed Benefits}{53}{subsection.9.3.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.3.3}Trade-offs and Limitations of the Hybrid Approach}{53}{subsection.9.3.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {9.4}Interpreting the Gaussian Blur Evaluation}{54}{section.9.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {9.5}Methodological Limitations}{54}{section.9.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.5.1}Dataset Scope}{54}{subsection.9.5.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.5.2}Different Backbone Training Strategies}{55}{subsection.9.5.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.5.3}Differences Between Augmentation Pipelines}{55}{subsection.9.5.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.5.4}Cross-Validation and Statistical Interpretation}{55}{subsection.9.5.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {9.6}Overall Interpretation}{56}{section.9.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {9.7}Conclusion}{56}{section.9.7}\protected@file@percent }
 \abx@aux@read@bbl@mdfivesum{nobblfile}
-\gdef \@abspage@last{24}
+\gdef \@abspage@last{65}

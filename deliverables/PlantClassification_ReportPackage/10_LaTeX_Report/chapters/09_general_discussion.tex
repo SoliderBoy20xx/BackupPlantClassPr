@@ -1,0 +1,150 @@
+\chapter{General Discussion}
+\label{chap:discussion}
+
+\section{Introduction}
+
+This study compared five deep-learning architectures for a three-class image classification task: MobileNetV2, EfficientNetB3, ViT-Tiny, Swin-Tiny, and a hybrid MobileNetV2--ViT-Tiny model. The experiments examined different ways of extracting visual features from images, adapting pretrained representations, and combining complementary architectures.
+
+The results show that the choice of architecture had a measurable effect on classification performance and consistency across validation folds. They also show that combining different feature extractors can produce competitive results, although feature fusion does not automatically outperform the strongest individual model.
+
+This chapter interprets these findings by comparing convolutional neural networks and Transformer-based architectures, examining the hybrid approach, and discussing the methodological limitations that should be considered when interpreting the results.
+
+\section{CNNs and Vision Transformers}
+
+\subsection{Convolutional Neural Networks}
+
+The two CNN architectures, MobileNetV2 and EfficientNetB3, use convolutional operations to extract visual features. Convolutional layers process local regions of an image and progressively combine lower-level information into more complex representations.
+
+This approach is well suited to image classification because visual patterns such as edges, textures, shapes, and local structures can be learned through successive convolutional operations.
+
+MobileNetV2 achieved a mean accuracy of \(93.15 \pm 1.08\%\), making it the strongest CNN in the comparison. It also showed relatively low variation across the five validation folds. This indicates that its pretrained convolutional features, combined with partial fine-tuning, provided a strong representation for the classification task.
+
+EfficientNetB3 achieved \(91.43 \pm 1.57\%\) mean accuracy. Although it also benefited from ImageNet pretraining and partial fine-tuning, its results were below those of MobileNetV2 in this experiment.
+
+The comparison therefore demonstrates that using a CNN architecture does not guarantee a particular level of performance. The architecture, pretrained representation, fine-tuning strategy, and interaction with the dataset all contribute to the final result.
+
+\subsection{Vision Transformers}
+
+Vision Transformers use self-attention mechanisms to model relationships between image patches. Rather than relying exclusively on local convolutional operations, attention allows the model to build representations using information from different spatial regions.
+
+In this study, ViT-Tiny and Swin-Tiny were evaluated with frozen pretrained backbones and trainable classification heads. Their results were notably different.
+
+ViT-Tiny achieved \(89.98 \pm 1.86\%\) mean accuracy, while Swin-Tiny achieved \(95.80 \pm 0.93\%\). Swin-Tiny therefore produced the strongest cross-validation performance among all five architectures, whereas ViT-Tiny recorded the lowest mean accuracy.
+
+One architectural distinction is the attention mechanism. ViT-Tiny uses a global self-attention design, while Swin-Tiny uses window-based attention with shifted windows. The latter computes attention within local windows and allows information to be exchanged between windows through the shifted-window mechanism.
+
+The results suggest that these architectural differences can matter for image classification. However, they do not establish that shifted-window attention is universally superior to global attention. The comparison concerns two particular pretrained models, their training configurations, and this specific dataset.
+
+An important detail is that both Transformer backbones remained frozen during training. Consequently, the experiments evaluated how effectively their pretrained representations could support the target task through a trainable classification head. They did not measure the performance of fully fine-tuned Transformer backbones.
+
+\section{CNN--Transformer Feature Fusion}
+
+\subsection{Motivation and Architecture}
+
+The hybrid model was designed to combine two different types of visual representation.
+
+Its MobileNetV2 branch extracted a 1,280-dimensional feature vector, while the ViT-Tiny branch produced a 192-dimensional feature vector. These representations were concatenated into a 1,472-dimensional feature vector.
+
+A trainable classifier then processed the combined representation using Layer Normalization, a fully connected layer with 256 units, GELU activation, dropout, and a final three-class output layer.
+
+Both feature-extraction backbones were frozen. Training therefore focused on the classifier responsible for learning how to combine their representations and map them to the target classes.
+
+\subsection{Observed Benefits}
+
+The hybrid architecture achieved \(94.00 \pm 2.34\%\) mean accuracy and \(94.03 \pm 2.32\%\) macro F1-score.
+
+Its mean accuracy was approximately 0.85 percentage points higher than MobileNetV2 and 4.02 percentage points higher than ViT-Tiny. This indicates that, in this experiment, combining convolutional and Transformer features produced a stronger result than either of those two individual baselines.
+
+The result is consistent with the motivation behind feature fusion: different feature extractors may capture complementary information, and a trainable classifier can learn to use both representations.
+
+However, the result should be interpreted as evidence that this particular fusion configuration was effective on the evaluated dataset. It does not demonstrate that combining CNN and Transformer features will always improve classification performance.
+
+\subsection{Trade-offs and Limitations of the Hybrid Approach}
+
+Despite its competitive mean performance, the hybrid model had the largest accuracy standard deviation among the five evaluated architectures, at \(2.34\%\). Its fold-level accuracy ranged from approximately \(90.17\%\) to \(96.14\%\).
+
+This variation indicates that its performance was more sensitive to the validation partition than that of the other evaluated models. Its higher mean accuracy compared with MobileNetV2 therefore came with less consistent fold-level results.
+
+The hybrid also introduces additional architectural complexity. It requires two feature-extraction branches, branch-specific preprocessing, feature concatenation, and a fusion classifier. This makes the model more involved than using a single backbone.
+
+Furthermore, because both backbones were frozen, the experiment did not investigate whether jointly adapting the CNN and Transformer representations would produce a different result. The observed performance belongs specifically to the frozen-feature-extractor configuration.
+
+Overall, the hybrid experiment demonstrates the potential of feature fusion, but also shows that a more complex architecture does not necessarily produce the highest or most consistent result.
+
+\section{Interpreting the Gaussian Blur Evaluation}
+
+The Gaussian blur experiment provides an additional perspective beyond the cross-validation comparison. It evaluated the five-fold Swin-Tiny ensemble on the held-out official test set of 128 images under different image-quality conditions.
+
+On clean images, the ensemble achieved \(92.97\%\) accuracy. Mild blur produced \(93.75\%\), while moderate blur produced \(92.19\%\). Strong blur reduced accuracy to \(84.38\%\).
+
+The small increase under mild blur should be interpreted cautiously. It is an observation on this particular test set and does not demonstrate that applying blur generally improves model performance. Moderate blur also had a limited effect relative to the clean condition.
+
+The stronger degradation under the most severe blur condition is more substantial. Accuracy decreased by 8.59 percentage points compared with clean evaluation. The confusion matrix also showed that 15 bean rust images were classified as angular leaf spot under strong blur.
+
+These results indicate that the selected Swin-Tiny ensemble retained much of its classification performance under mild and moderate blur, but became less reliable when image details were substantially degraded. In particular, the strong-blur errors suggest that visual information important for distinguishing bean rust from angular leaf spot was affected.
+
+The robustness evaluation complements the cross-validation results, but it should not be confused with them. Cross-validation measured performance across development-data folds, whereas the blur experiment evaluated an ensemble of the five fold-trained checkpoints on the separate official test set.
+
+\section{Methodological Limitations}
+
+Several aspects of the experimental design should be considered when interpreting the comparison.
+
+\subsection{Dataset Scope}
+
+The experiments used one dataset containing 1,295 images across three classes: angular leaf spot, bean rust, and healthy. The development data contained 1,167 images and was evaluated using stratified five-fold cross-validation. The remaining 128 images formed a separate official test set.
+
+This design provides a structured comparison within the selected dataset. However, the results do not establish how the models would perform on images collected from different environments, acquisition devices, geographic regions, or datasets.
+
+The conclusions should therefore remain limited to the classification task and data conditions examined in this study.
+
+\subsection{Different Backbone Training Strategies}
+
+The CNN experiments used partial fine-tuning of pretrained backbones, while the ViT-Tiny, Swin-Tiny, and hybrid experiments used frozen feature extractors.
+
+This is an important methodological distinction. The CNN models were allowed to adapt part of their pretrained representations to the target dataset, whereas the Transformer and hybrid backbones retained their pretrained weights.
+
+Consequently, the comparison evaluates complete experimental configurations rather than isolating architecture type as the only changing variable. The results cannot be attributed exclusively to convolutional or attention-based operations.
+
+In particular, the Transformer results should be understood as the performance of frozen pretrained representations with trainable classification components, not as a comparison of fully fine-tuned CNNs against fully fine-tuned Transformers.
+
+\subsection{Differences Between Augmentation Pipelines}
+
+The CNN experiments used TensorFlow-based augmentation, while the Transformer and hybrid experiments used PyTorch-based transformations.
+
+Both pipelines included geometric and appearance transformations, but their implementations were not pixel-identical. Differences in transformation parameters, interpolation, preprocessing, and model-specific normalization mean that the models were not trained with exactly the same augmented images.
+
+Balanced sampling was also used across the experiments, but the original MobileNetV2 sampling implementation was not subsequently revalidated for exact per-class presentation counts. The corrected balanced sampling procedure was used for EfficientNetB3 and the subsequent Transformer and hybrid experiments.
+
+This caveat should be considered when interpreting small performance differences between architectures.
+
+\subsection{Cross-Validation and Statistical Interpretation}
+
+The reported cross-validation values represent the mean and sample standard deviation across five validation folds. The standard deviation provides an indication of fold-to-fold variation within this experiment, but it is not a complete measure of uncertainty across all possible datasets or training runs.
+
+The five folds are also partitions of the same development dataset. They should not be treated as five independent external datasets.
+
+For this reason, differences between models should be interpreted as observed experimental results rather than universal rankings. The separate official test evaluation provides an additional assessment for the selected Swin-Tiny ensemble, but it does not provide equivalent official test results for every architecture.
+
+\section{Overall Interpretation}
+
+The experiments produced three main findings.
+
+First, CNN architectures remained strong candidates for this image classification task. MobileNetV2 achieved \(93.15\%\) mean accuracy and showed relatively consistent performance across folds. This demonstrates that convolutional feature extraction combined with transfer learning and partial fine-tuning can provide an effective approach for a relatively small image dataset.
+
+Second, Transformer architectures produced substantially different results depending on their design and training configuration. ViT-Tiny achieved \(89.98\%\) mean accuracy, whereas Swin-Tiny achieved \(95.80\%\), the highest result in the comparison. This difference highlights the importance of evaluating specific architectures rather than treating all Vision Transformers as equivalent.
+
+Third, the hybrid MobileNetV2--ViT-Tiny model achieved \(94.00\%\) mean accuracy, supporting the potential value of combining complementary representations. Nevertheless, its greater fold-to-fold variation and additional architectural complexity show that feature fusion is not automatically a better solution than selecting a strong individual backbone.
+
+Considering the complete evaluation, Swin-Tiny was the strongest model according to the five-fold cross-validation results. Its ensemble also maintained relatively high accuracy under mild and moderate Gaussian blur, although strong blur caused a clear reduction in performance.
+
+These findings illustrate that model selection should consider more than architecture labels alone. The pretrained representation, adaptation strategy, data pipeline, validation consistency, and evaluation conditions all influence the observed results.
+
+\section{Conclusion}
+
+This study compared convolutional, Transformer-based, and hybrid deep-learning approaches within the same three-class image classification task.
+
+MobileNetV2 provided a strong and consistent CNN baseline. ViT-Tiny and Swin-Tiny demonstrated that different Transformer designs can produce substantially different outcomes. The hybrid architecture showed that combining CNN and Transformer features can improve upon individual baselines, although this benefit was accompanied by greater variation across folds.
+
+Swin-Tiny achieved the strongest cross-validation performance and was subsequently evaluated as a five-checkpoint ensemble on the held-out official test set. The Gaussian blur experiment showed that its predictions were relatively stable under mild and moderate blur, but more vulnerable to strong image degradation.
+
+The results therefore support a central conclusion of this comparative study: effective image classification depends not only on the broad model family, but also on the specific architecture, pretrained features, training strategy, and evaluation conditions.
